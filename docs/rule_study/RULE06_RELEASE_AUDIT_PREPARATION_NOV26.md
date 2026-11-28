@@ -1,4 +1,6 @@
-# Release audit preparation — November 26
+# Release audit preparation â€” November 26
+
+November 28 current: [Matty resolved the four-stage decision](../decisions/NOV28_FOUR_STAGE_MANAGER_RESOLUTION.md) using Nisha/Ved agreement and his explicit manager direction, without claiming Edison agreed. Four fixed90-pair/600s stages are implemented with complete predecessor-chain authentication;360pairs and21,600states AND transitions total are unchanged. Exact fresh generation/stage approval and actual isolation receiving remain gates; no final RNG or scientific run is dispatched by this change. The current six-page development PDF has been reviewed; final results/reproduction/release remain pending. Earlier dated proposal text below is historical where superseded.
 
 November 27 controller update: [Ved's findings and Matty's direct fixes](../handoffs/RULE04_FINAL_CONTROLLER_HARDENING_NOV27.md) replace the earlier missing-response status. Authorization, provenance, parent, output-tree, no-retry and freeze/limit guards are strengthened;163 scientific bindings remain unchanged. Windows component timing exposes insufficient demonstrated margin for the proposed two-stage layout. A four-stage timing proposal awaits affected agreement and is not implemented. Old request803e96dd is preserved but superseded for corrected code; actual freeze, fresh exact request/approval and final receiving/evaluation remain pending. No new scientific execution.
 
@@ -29,7 +31,7 @@ The current report can advance with accepted development findings while final
 evaluation feasibility is resolved. If the unseen path cannot be completed in
 time, Matty records the explicit scoped decision and limitation; do not quietly
 rename development results or remove the focused question's generalization gap.
-No final PDF has been supplied since the accepted-results release. Ved's static
+The current six-page development PDF is supplied and reviewed; see the November28 artifact record. Result-dependent final release/PDF acceptance remains open. Ved's static
 receiving report and Matty's native compatibility checks are now received within
 scope; independent policy reproduction is still unperformed. Recheck actual issue
 replies before accepting final PDF, scientific reproduction or release gates.

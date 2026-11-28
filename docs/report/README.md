@@ -1,5 +1,7 @@
 # Final report: assembly outline (R05)
 
+November 28: [current PDF/demo and release review](NOV28_ARTIFACT_AND_RELEASE_REVIEW.md) completes the six-page development-report handoff/version check and all four feedback dispositions. Final scientific findings, reproduction and release acceptance remain separate. No completed receiving is requested again.
+
 November 19 active plan: [the focused rule-system study](../decisions/NOV19_RULE_STUDY_PLAN.md) supersedes the November 18 evidence-only baseline as our primary delivery. Missing source permissions/provenance/verified inputs prevented the original held-out study; Professor Hasan recommended lifting explicit rules from representative permitted examples, lowering them into an executable discrete scheduler and independently verifying safety and progress. We will demonstrate two scenarios and, after frozen-protocol authorization, test on new independently authored synthetic cases against compatible Greedy A/B references. Core work is due November 25, fixes/reproduction November 26-27 and audited candidate November 28. Start now; these are deadlines, not start dates. The evidence-only package remains backup. The original research question is unanswered; no new results, source approval or model runs are claimed. Earlier dated status entries below are historical where superseded.
 
 Assembler: Nisha (R05); release package: Matty (R06).
@@ -23,8 +25,8 @@ methods/contribution handoffs are coordinated in [#223](https://github.com/Reymo
 
 **Official instructions as reported by Nisha** ([source on #16](https://github.com/ReymoT/data-center-agentic/issues/16#issuecomment-6589886278)):
 - **Due December 9, 2026, at 11:59 pm Arizona time.** 20% of the course grade.
-- **5–10 pages**, written as a paper submission to a good conference, using the **IEEE conference template** (Overleaf).
-- **One PDF per group**, uploaded to Canvas under Assignments › Final Project Report, named `Group15-Project21-F26-Final Project Report.PDF` (project number 21 confirmed by Nisha, [#16](https://github.com/ReymoT/data-center-agentic/issues/16)).
+- **5â€“10 pages**, written as a paper submission to a good conference, using the **IEEE conference template** (Overleaf).
+- **One PDF per group**, uploaded to Canvas under Assignments â€º Final Project Report, named `Group15-Project21-F26-Final Project Report.PDF` (project number 21 confirmed by Nisha, [#16](https://github.com/ReymoT/data-center-agentic/issues/16)).
 - The detailed contributions of each team member are required.
 - The earlier course outline also asks for supplemental material (data, code) and a statement of which parts are ours versus third-party. The repository and the disclosure section below cover these.
 
@@ -43,9 +45,9 @@ not an asserted official deadline. [Current course record](../decisions/Q13_OFFI
 
 IEEE two-column pages are dense, so the budget below is about 9.5 pages, under the 10-page limit.
 
-| § | Section | Points | Owner | Pages | Source to build from | Status |
+| Â§ | Section | Points | Owner | Pages | Source to build from | Status |
 |---|---|---:|---|---:|---|---|
-| — | Title | — | Nisha | — | Proposal | — |
+| â€” | Title | â€” | Nisha | â€” | Proposal | â€” |
 | A | Abstract | 1 | Nisha | 0.25 | Research question; findings | Write last |
 | B | Introduction | 2 | Nisha | 0.75 | [Draft](R05_INTRODUCTION_PROBLEM.md); research question | Drafted; findings wait for I02 |
 | C | Problem statement | 1 | Nisha with Reimo | 0.5 | [Draft](R05_INTRODUCTION_PROBLEM.md); site, jobs, episodes and impact rules ([architecture](../ARCHITECTURE.md)) | Drafted; manager reconstructed simulator/source limits without requiring another Reimo review |
@@ -55,7 +57,7 @@ IEEE two-column pages are dense, so the budget below is about 9.5 pages, under t
 | G | Evaluations: metrics, experiments, findings | **4** | Nisha (R05) with Edison (R03) | 2.5 | [R05 evaluation draft](R05_EVALUATION.md); [I02 matrix](../i02/README.md); held-out results | Design and development reliability drafted; findings wait for I02 |
 | H | UI / visualization interface designs | **4** | Matty | 1 | [Working explorer and screenshot](UI_VISUALIZATION.md) | Implemented and browser-checked on saved development evidence; final report acceptance pending |
 | I | Division of work and team members' contributions | 1 | All; Nisha assembles | 0.5 | [responsibility checklist](../team/03_RESPONSIBILITY_CHECKLIST.md); PR history | Matty, [Nisha](NISHA_CONTRIBUTIONS.md) and [Edison R03](R03_CLASSICAL_POLICIES_AND_ML.md) statements received; Reimo R01 handoff and remaining personal/final confirmations pending |
-| J | Conclusions | 1 | Nisha | 0.25 | — | Write last |
+| J | Conclusions | 1 | Nisha | 0.25 | â€” | Write last |
 | K | References | 1 | All | 0.5 | [Reference list](REFERENCES.md) | Started; software and data entries pending |
 | | **Total** | **20** | | **~9.5** | | |
 
@@ -65,7 +67,7 @@ policies/models, modify traces or turn development evidence into study findings.
 
 ## Contributions and third-party disclosure
 
-- **Contributions (§I):** each owner writes 3–5 lines on what they built and owned, in task IDs (for example R01, D04, S01), with representative PRs. Nisha merges them into one table.
+- **Contributions (Â§I):** each owner writes 3â€“5 lines on what they built and owned, in task IDs (for example R01, D04, S01), with representative PRs. Nisha merges them into one table.
 - **Third-party:** distinguish libraries and runtime, model weights, data actually used, comparators and proposed sources. Record applicable terms and notices separately for LangGraph, rdflib/pySHACL, scikit-learn, Ollama and Qwen3 8B. SustainDC is the pinned carbon proxy; EPA eGRID is a plausibility comparator. Frontier empirical calibration has not been established and must not be listed as an observed training-data source. Source-rights questions in #60 remain open, not assumed.
 
 ## Where the report is written
@@ -121,4 +123,4 @@ November19 ready manager handoff: [RULE-01 exact specification](../rule_study/RU
 
 ## RULE-05 focused-study methods and figures
 
-[Focused methods](RULE05_FOCUSED_STUDY_METHODS.md), [editable workflow figures](RULE05_WORKFLOW_DIAGRAMS.md) and [demo-owner handoff](../handoffs/RULE05_DEMO_HANDOFF.md) supply Reimo’s #243 adaptation at main `91e23b6`, instruction 1.30. Required bounded verification is complete and independently received within scope (#270); partial authored metrics are available (#271). Independent accounting acceptance and full unseen evaluation remain pending. Historical R01/R02/R03/R05 sections remain preserved.
+[Focused methods](RULE05_FOCUSED_STUDY_METHODS.md), [editable workflow figures](RULE05_WORKFLOW_DIAGRAMS.md) and [demo-owner handoff](../handoffs/RULE05_DEMO_HANDOFF.md) supply Reimoâ€™s #243 adaptation at main `91e23b6`, instruction 1.30. Required bounded verification is complete and independently received within scope (#270); partial authored metrics are available (#271). Independent accounting acceptance and full unseen evaluation remain pending. Historical R01/R02/R03/R05 sections remain preserved.

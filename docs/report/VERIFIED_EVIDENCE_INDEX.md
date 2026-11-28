@@ -1,5 +1,7 @@
 # Verified-evidence assembly index
 
+November 28: [current PDF/demo and release review](NOV28_ARTIFACT_AND_RELEASE_REVIEW.md) completes the six-page development-report handoff/version check and all four feedback dispositions. Final scientific findings, reproduction and release acceptance remain separate. No completed receiving is requested again.
+
 November 26 later: [Ved's scoped static receiving and Matty's native compatibility](../handoffs/RULE06_VED_STATIC_AND_NATIVE_RECEIVING_NOV26.md) are accepted within their stated scopes. Ved reports124PASS/0FAIL/12INFO for retained360-pair accounting; Matty's fresh Windows hashed-lock, setup and74 ordinary fixture checks pass. These do not establish independent policy reproduction or final evaluation. Original failures and scoped attribution remain preserved. The pending generation request stays pinned to executable sourcebc7cd6c5; this documentation update changes no request bytes or controlled runtime hashes.
 
 November 26 current: Nisha's new-output and combined-accounting receiving is accepted within scope. All 360 development case-policy pairs are accounted for: 120 retained artificial cases, three policies, and 120 runs per stratum. The original 182-pair incomplete attempt is preserved; the separately approved 178-pair continuation succeeded with verified cleanup. Rules-v1 and Greedy B have identical recorded outcomes, impact and turnaround on these 120 cases. Four normal-feasible cases lose 10 jobs under those policies, and matched reduction medians are zero. These are artificial-score development findings, not unseen generalization or real-site emissions savings. Clean scientific reproduction, final/unseen evaluation and final report/demo/release acceptance remain pending. [Accepted receiving](../handoffs/RULE04_COMBINED_RECEIVING_ACCEPTED_NOV26.md) supplies the exact source, original reply and limits. Earlier dated records below are historical where superseded.
@@ -114,7 +116,7 @@ PR #234 added an empty file; #235 supplies reconstructed evidence-based R02 pros
 E12 supplies the focused-study design and concrete study-local record proposal. This is preparation, not an implemented adapter or an independent result. R04 and the working abstract/introduction/conclusion now identify the new question and distinguish historical measurements from pending rule-system findings. Ved's principles reply is received in #239; exact new adapter/evaluation acceptance still requires actual consumer replies. No run, proof, new trace or generalization result is created by this update.
 
 
-## RULE-03 case-set checker receiving — November 20
+## RULE-03 case-set checker receiving â€” November 20
 
 The reviewed [case-set checker](../rule_study/RULE03_VERIFIER.md) adds fixture-tested
 label, stratum, diversity and supplied-set overlap checks. This is implementation
@@ -123,7 +125,7 @@ Specification/source pins and resource/input limits are explicit; unsupported
 external provenance, freeze history and missing-forecast accounting remain pending.
 
 
-## RULE-04 generator receiving — November 20
+## RULE-04 generator receiving â€” November 20
 
 [Reviewed generator implementation](../rule_study/RULE04_GENERATOR_RECEIVING.md)
 supplies deterministic development-seed preparation and separate artificial-weight
@@ -137,7 +139,7 @@ authorization remain pending.
 [Specification acceptance](../decisions/NOV20_RULE01_SPECIFICATION_ACCEPTANCE.md) closes the design task, not code or scientific execution. [Dispatch preflight](../rule_study/DISPATCH_PREFLIGHT_PREPARATION.md) is dummy-tested preparation only. [Course/license receiving](../decisions/Q13_NOV20_COURSE_AND_LICENSE_RECEIVING.md) and the dependency metadata inventory preserve the remaining actual release decision; no study result or license adoption is implied.
 
 
-## Independent accounting checker receiving — November21
+## Independent accounting checker receiving â€” November21
 
 [Accounting-sidecar implementation](../rule_study/RULE03_VERIFIER.md) adds independent
 supplied-pair weight/header/coverage/identity/profile checks and exact arithmetic.
@@ -145,9 +147,9 @@ Manager review preserves Nisha's original contribution and scopes PASS to those
 checks. Fixture compatibility is not retained-file receipt, authenticated source
 provenance, metric acceptance or actual safety/progress/generalization evidence.
 
-## R02 report organization — November21
+## R02 report organization â€” November21
 
-Ved’s PR #256 investigation is preserved in [the historical audit](R02_TECHNICAL_AUDIT_NOV18.md). [The concise R02 section](R02_ONTOLOGY_AND_REFERENCE_METHODS.md) separates current source methods, reported local history and unperformed study evidence. Investigation counts/platform claims are not silently upgraded to manager-reproduced or current CI results.
+Vedâ€™s PR #256 investigation is preserved in [the historical audit](R02_TECHNICAL_AUDIT_NOV18.md). [The concise R02 section](R02_ONTOLOGY_AND_REFERENCE_METHODS.md) separates current source methods, reported local history and unperformed study evidence. Investigation counts/platform claims are not silently upgraded to manager-reproduced or current CI results.
 
 ## RULE-02 implementation receiving (November 21, 2026)
 
@@ -161,6 +163,6 @@ The recreated rule02-publish submission f3f5be0 supplies 1,270 artifacts and 10 
 
 [Current readiness/handoffs](../handoffs/NOV22_MANAGER_READINESS_AND_HANDOFFS.md) reconciles completed RULE02 implementation, current-code independent receiving and unchanged dates. [Worker preparation](../rule_study/WORKER_PREPARATION_NOV22.md) wires one authored case to the actual runner after containment/hash checks; inspection never releases it. Ordinary unit-fixture success is not a scientific run. [Notice/tree audit](DEPENDENCY_NOTICE_AND_TREE_AUDIT_NOV22.json) records actual installed notice locations and package-pattern scan, with [third-party notices](../../THIRD_PARTY_NOTICES.md) and the version-pinned supplemental LangSmith license. Team contributor consent, actual final package compliance, frozen-system verification and authorized execution remain pending.
 
-## RULE-05 methods and workflow handoff — November 23
+## RULE-05 methods and workflow handoff â€” November 23
 
 [Focused methods](RULE05_FOCUSED_STUDY_METHODS.md) and [editable figures](RULE05_WORKFLOW_DIAGRAMS.md) document the accepted design and actual merged RULE-02 implementation, accepted bounded verification and partial authored metrics, with independent accounting acceptance and full unseen evaluation pending. [Demo handoff](../handoffs/RULE05_DEMO_HANDOFF.md) separates A/B/B-fault/B-progress and the merged #260/#261 demo/receiving work. These documents summarize retained evidence; RULE-05 performs no new scientific run or generalization study. The methods clarify that later specification acceptance and merged accounting checks supersede older missing-response/checker statements in dated sources.

@@ -31,6 +31,11 @@ FIELDS = {
     "parent",
 }
 GEN_KEYS = {"wall_seconds", "output_bytes", "proposals", "feasibility_assignments"}
+STAGE_COUNT = 4
+PAIRS_PER_STAGE = 90
+CASES_PER_STRATUM_STAGE = 10
+STEPS_PER_STAGE = 5400
+
 INPUT_ROLES = {"cases", "accounting", "generation_receipt"}
 
 
@@ -72,8 +77,8 @@ def validate_shape(request):
     if request["phase"] == "generate":
         if any(request[k] is not None for k in ("final_inputs", "receiving", "stage", "parent")):
             raise ValueError("generation cannot accept final inputs, stage or receiving")
-    elif type(request["stage"]) is not int or request["stage"] not in (0, 1):
-        raise ValueError("fixed evaluation stage 0 or 1 required")
+    elif type(request["stage"]) is not int or request["stage"] not in range(STAGE_COUNT):
+        raise ValueError("fixed evaluation stage 0 through 3 required")
 
 
 def generation_limits(limits):
@@ -256,7 +261,7 @@ def validate_metadata(cases, weights, receipt, request, parsed):
 
 
 def stage_pairs(loaded):
-    """Fixed balanced halves: indices00-19 then20-39 in each stratum, no RNG."""
+    """Four fixed balanced quarters, ten cases per stratum, no RNG."""
     from dc_sustainability.evaluation.rule_study_generator import STRATA
 
     rows, _, parsed = loaded
@@ -270,9 +275,11 @@ def stage_pairs(loaded):
         raise ValueError("balanced stages require exactly40 distinct cases per stratum")
     return [
         (case_id, policy)
-        for half in (0, 1)
+        for half in range(STAGE_COUNT)
         for stratum in STRATA
-        for case_id in groups[stratum][half * 20 : (half + 1) * 20]
+        for case_id in groups[stratum][
+            half * CASES_PER_STRATUM_STAGE : (half + 1) * CASES_PER_STRATUM_STAGE
+        ]
         for policy in w.POLICIES
     ]
 
@@ -280,17 +287,32 @@ def stage_pairs(loaded):
 def selection(request, loaded=None, *, verify_parent_tree=True, deadline=None):
     loaded = pair(request) if loaded is None else loaded
     all_pairs = stage_pairs(loaded)
-    if type(request["stage"]) is not int or request["stage"] not in (0, 1):
+    if type(request["stage"]) is not int or request["stage"] not in range(STAGE_COUNT):
         raise ValueError("fixed stage required")
     stage = request["stage"]
     if stage == 0:
         if request["parent"] is not None:
             raise ValueError("first stage has no parent")
     else:
-        validate_stage_receipt(
-            request, request["parent"], 0, loaded, verify_tree=verify_parent_tree, deadline=deadline
-        )
-    return all_pairs[stage * 180 : (stage + 1) * 180]
+        # Authenticate the entire exact predecessor chain, not just the latest
+        # stage. A skipped, incomplete, reordered or rebound ancestor fails closed.
+        item = request["parent"]
+        for prior in reversed(range(stage)):
+            report = bound(item)
+            previous = report.get("parent")
+            validate_stage_receipt(
+                request,
+                item,
+                prior,
+                loaded,
+                first=previous,
+                verify_tree=verify_parent_tree,
+                deadline=deadline,
+            )
+            item = previous
+        if item is not None:
+            raise ValueError("first stage has no parent")
+    return all_pairs[stage * PAIRS_PER_STAGE : (stage + 1) * PAIRS_PER_STAGE]
 
 
 def validate_stage_receipt(
@@ -304,16 +326,16 @@ def validate_stage_receipt(
 
 
 def validate_stage_content(request, report, stage, loaded, *, first=None):
-    expected = stage_pairs(loaded)[stage * 180 : (stage + 1) * 180]
+    expected = stage_pairs(loaded)[stage * PAIRS_PER_STAGE : (stage + 1) * PAIRS_PER_STAGE]
     if (
         report.get("kind") != "rule04_complete_stage_receipt_v2"
         or report.get("status") != "PASS"
-        or report.get("runs") != 180
+        or report.get("runs") != PAIRS_PER_STAGE
         or report.get("stage") != stage
         or report.get("scope_complete_only") is not True
         or not receipts.is_digest(report.get("authenticated_request_sha256"))
         or report.get("selected_pairs") != [list(p) for p in expected]
-        or report.get("charged_steps") != dict(states=10800, transitions=10800)
+        or report.get("charged_steps") != dict(states=STEPS_PER_STAGE, transitions=STEPS_PER_STAGE)
         or report.get("code_commit") != request["plan"]["code_commit"]
         or report.get("code_sha256") != request["plan"]["code_sha256"]
         or report.get("final_inputs") != request["final_inputs"]
@@ -336,8 +358,8 @@ def validate_stage_content(request, report, stage, loaded, *, first=None):
     observed = [(m.get("case_id"), m.get("policy_id")) for m in rows if isinstance(m, dict)]
     strata = {c["case_id"]: c["stratum"] for c in loaded[0]["cases"]}
     if (
-        len(rows) != 180
-        or len(set(observed)) != 180
+        len(rows) != PAIRS_PER_STAGE
+        or len(set(observed)) != PAIRS_PER_STAGE
         or set(observed) != set(expected)
         or any(strata.get(m.get("case_id")) != s for s, group in groups.items() for m in group)
     ):
@@ -345,19 +367,23 @@ def validate_stage_content(request, report, stage, loaded, *, first=None):
     return rows
 
 
-def join_stages(request, first, second):
-    """Read-only numerical join of two complete pinned stages; no scientific run."""
+def join_stages(request, *stages):
+    """Read-only join of exactly four complete pinned stages; no scientific run."""
     from scripts import rule_study_metrics_core as mc
 
+    if len(stages) != STAGE_COUNT:
+        raise ValueError("exactly four complete stages required")
     loaded = pair(request)
     metrics = []
-    for stage, item in enumerate((first, second)):
-        metrics.extend(validate_stage_receipt(request, item, stage, loaded, first=first))
+    previous = None
+    for stage, item in enumerate(stages):
+        metrics.extend(validate_stage_receipt(request, item, stage, loaded, first=previous))
+        previous = item
     strata = {c["case_id"]: c["stratum"] for c in loaded[0]["cases"]}
     return dict(
         status="COMPLETE_SAVED_STAGE_JOIN_PENDING_INDEPENDENT_RECEIVING",
         scope="final synthetic observations only; not universal generalization",
-        stages=[first, second],
+        stages=list(stages),
         pairs=360,
         charged_steps=dict(states=21600, transitions=21600),
         metrics=metrics,
@@ -404,9 +430,11 @@ def _assess(request, *, after=False, context=None, verify_parent_tree=True, dead
             )
             if context is not None:
                 context.update(loaded=loaded, selected=selected)
-            w.validate_limits(request["limits"], 180)
-            if any(request["limits"][k] != 10800 for k in ("states", "transitions")):
-                problems.append("each fixed stage requires exactly 10800 states AND transitions")
+            w.validate_limits(request["limits"], PAIRS_PER_STAGE)
+            if any(request["limits"][k] != STEPS_PER_STAGE for k in ("states", "transitions")):
+                problems.append("each fixed stage requires exactly 5400 states AND transitions")
+            if request["limits"]["wall_seconds"] != 600:
+                problems.append("each fixed stage requires exactly 600 wall seconds")
             if w.artifact_path_length(str(out), list(loaded[2])) >= 260:
                 problems.append("shorter output path required")
         if request["limits"]["wall_seconds"] != plan["proposed_limit_seconds"]:
@@ -511,7 +539,7 @@ def execute_prepared(request):
     context = {}
     # One preflight/load per contained worker. Parent's full evidence tree is
     # checked by the host before release and after the batch; children retain
-    # receipt/manifest/ledger hashes without rehashing its entire tree 180 times.
+    # receipt/manifest/ledger hashes without rehashing its entire tree 90 times.
     if assess(request, after=True, context=context, verify_parent_tree=False)["problems"]:
         raise ValueError("final worker preflight refused")
     out = w.safe_path(request["plan"]["output_directory"])
@@ -595,7 +623,7 @@ def dispatch_once(path, *, ledger, trusted_authorize=None):
         decision="approved",
         protocol_freeze_authenticated=True,
         generation_and_isolation_receiving_authenticated=request["phase"] == "evaluate",
-        parent_stage_authenticated=request["stage"] == 1,
+        parent_stage_authenticated=request["stage"] is not None and request["stage"] > 0,
     )
     if trusted_authorize(json.loads(json.dumps(subject))) != expected:
         raise PermissionError("exact host freeze/receiving/parent authority required")
@@ -674,7 +702,7 @@ def dispatch_once(path, *, ledger, trusted_authorize=None):
                 report = w.read_json(out / "rollout-report.json")
                 if (
                     report.get("status") != "PASS"
-                    or report.get("runs") != 180
+                    or report.get("runs") != PAIRS_PER_STAGE
                     or report.get("selected_pairs")
                     != [list(p) for p in selection(request, deadline=deadline)]
                     or report.get("authenticated_request_sha256") != subject["request_sha256"]

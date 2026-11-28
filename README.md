@@ -1,5 +1,7 @@
 Teammates and roles
 
+November 28 current: [Matty resolved the four-stage decision](docs/decisions/NOV28_FOUR_STAGE_MANAGER_RESOLUTION.md) using Nisha/Ved agreement and his explicit manager direction, without claiming Edison agreed. Four fixed90-pair/600s stages are implemented with complete predecessor-chain authentication;360pairs and21,600states AND transitions total are unchanged. Exact fresh generation/stage approval and actual isolation receiving remain gates; no final RNG or scientific run is dispatched by this change. The current six-page development PDF has been reviewed; final results/reproduction/release remain pending. Earlier dated proposal text below is historical where superseded.
+
 - Edison Perez Cash: energy and carbon calculations, greedy scheduling references, and trained decision-tree and random-forest policies (E2).
 - Matty Anderson and Nisha Mahadev Kolekar: the LangGraph agent and plain-LLM comparison, verification and safety, evidence-based explanations, integration, evaluation and reporting (E4-E6).
 - Reimo Tamme: source data, synthetic jobs, scenario splits and the simulator, working with Ved on E1 and E3.

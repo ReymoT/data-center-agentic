@@ -26,7 +26,10 @@ def is_digest(value):
 
 
 def slot_path(root, phase, stage):
-    if (phase, stage) not in (("generate", None), ("evaluate", 0), ("evaluate", 1)):
+    if not (
+        (phase == "generate" and stage is None)
+        or (phase == "evaluate" and type(stage) is int and stage in range(4))
+    ):
         raise ValueError("fixed final phase/stage slot required")
     return root.parent / "RuleStudy_Run_Ledger" / f"rule04-final-{phase}-{stage}.slot.json"
 
@@ -68,7 +71,11 @@ def worker_authority(root, request):
             request["phase"] == "evaluate"
             and expected.get("generation_and_isolation_receiving_authenticated") is not True
         )
-        or (request["stage"] == 1 and expected.get("parent_stage_authenticated") is not True)
+        or (
+            request["stage"] is not None
+            and request["stage"] > 0
+            and expected.get("parent_stage_authenticated") is not True
+        )
     ):
         raise PermissionError("worker request differs from authenticated host release")
     return original
@@ -174,7 +181,7 @@ def verify_stage_tree(receipt_path, report, *, verify_files=True, deadline=None)
                 raise ValueError("inventoried pair evidence/request/metric differs")
             for key in used:
                 value = pair.get("budget", {}).get(key + "_used")
-                if type(value) is not int or not 0 <= value <= 10800:
+                if type(value) is not int or not 0 <= value <= 5400:
                     raise ValueError("inventoried pair counter invalid")
                 used[key] += value
         if used != report["charged_steps"]:
@@ -210,7 +217,11 @@ def authenticate_completed(root, path, report, phase, stage):
             phase == "evaluate"
             and authority.get("generation_and_isolation_receiving_authenticated") is not True
         )
-        or (stage == 1 and authority.get("parent_stage_authenticated") is not True)
+        or (
+            stage is not None
+            and stage > 0
+            and authority.get("parent_stage_authenticated") is not True
+        )
         or record.get("canonical_request_sha256") != report.get("canonical_request_sha256")
         or w.safe_path(path)
         != w.safe_path(authority["output_directory"])

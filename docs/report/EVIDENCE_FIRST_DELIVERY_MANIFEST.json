@@ -35,7 +35,7 @@
     },
     {
       "path": "docs/ARCHITECTURE.md",
-      "sha256": "d6ee120313905465913bf3e3a6652543803df63393a8ab501b4974a8b99a4038",
+      "sha256": "c634c14748db60cdb3a5f5fa4db20e21786a7b3b4a4f5b697e0a7fee53762854",
       "hash_convention": "CRLF_normalized_to_LF"
     },
     {
@@ -45,7 +45,7 @@
     },
     {
       "path": "docs/PROJECT_PLAN.md",
-      "sha256": "b8c14a235ea791a8f7beb458677168c8aff42769a1e32e67b3fa0b38a481fc1c",
+      "sha256": "91f14b18264a19319f86c2aa142c7e8216a35835fbb9a6eff44de29b7ddb919f",
       "hash_convention": "CRLF_normalized_to_LF"
     },
     {
@@ -200,7 +200,7 @@
     },
     {
       "path": "docs/report/README.md",
-      "sha256": "47fd977ab1fedab7161660c1bfa3a1c73e34a15c7a40b0ca65651634445d10f1",
+      "sha256": "369d0aaac5f1d7f084f4b54f8245d05d131ef9c61bef0fc25e8275ef94740ff7",
       "hash_convention": "CRLF_normalized_to_LF"
     },
     {
@@ -215,12 +215,12 @@
     },
     {
       "path": "docs/report/VERIFIED_EVIDENCE_INDEX.md",
-      "sha256": "d7cce228df52c615b66d037d1a81967af30ee6109e705977aea3605d12e05360",
+      "sha256": "49ffb1cfe741c44624386abf3fba9fb5ebc3e38c8a4999176cd59a6ca1e96d13",
       "hash_convention": "CRLF_normalized_to_LF"
     },
     {
       "path": "docs/report/VERIFIED_EVIDENCE_WORKING_DRAFT.md",
-      "sha256": "5117bc512c6c963644ebbf8ec61748e5b7321d8fe14c99566ce4b5b6c7cee6af",
+      "sha256": "f9a3234e6528cee839bc573132eab2d432037ba866f6129bdd326de30381fcb5",
       "hash_convention": "CRLF_normalized_to_LF"
     },
     {
@@ -310,7 +310,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "e65b60b7a8735287d9822fc5d45a15f02c5f7cc3270fcef01b88b6bfd21f5465",
+      "sha256": "f7987f5d7e0211570665d51695708c1dca76fb33c35e22e120de37bb36a56836",
       "hash_convention": "CRLF_normalized_to_LF"
     },
     {
@@ -955,7 +955,7 @@
     },
     {
       "path": "ui/rule_demo.html",
-      "sha256": "c05c277fc8cbff00cd2f47354dfa0aa62e0663ec1f849c7897eae0fcbb82a9ad",
+      "sha256": "e9b637b8c08c74e3df23d99bebb57ff01c407ea22a67af1b6ddee659126a2814",
       "hash_convention": "CRLF_normalized_to_LF"
     },
     {
@@ -1260,7 +1260,7 @@
     },
     {
       "path": "scripts/prepare_rule_study_final.py",
-      "sha256": "bf9a2cb9375ea5e9090f9e0b6f20fb1734b4cbb740a3c00d880602963141b770",
+      "sha256": "8daabb059a1c9226a2434dc31c63c859f2150fefb27652d6ee404129dae4b131",
       "hash_convention": "CRLF_normalized_to_LF"
     },
     {
@@ -1270,17 +1270,17 @@
     },
     {
       "path": "tests/runtime/test_rule04_final_preparation.py",
-      "sha256": "7c7a2748120d5c3ed4f842e9bf57eb4e8067eea43c934640efb677f422a89a2a",
+      "sha256": "768fd5eff630591c439ccb08b231317bcc0eea557a00f45fd8745c48b11ef83a",
       "hash_convention": "CRLF_normalized_to_LF"
     },
     {
       "path": "docs/rule_study/RULE04_FINAL_DISPATCH_PREPARATION_NOV26.md",
-      "sha256": "a09b882db3546b24949de89f52199b9e9b3f26ae30d33009a38a7f65a765399b",
+      "sha256": "d2da2529dd5afc94a295792dc08d45fd8f5552660a5500ee39aaa7670a25d40f",
       "hash_convention": "CRLF_normalized_to_LF"
     },
     {
       "path": "docs/rule_study/RULE06_RELEASE_AUDIT_PREPARATION_NOV26.md",
-      "sha256": "67b969a2ce9d73b8506713048a51a9981cfa34f73b3965900129a599fd53675f",
+      "sha256": "3d074277521fe9022684f6ceaffb38eb97801ac6bcdfde460409283c4dd3489b",
       "hash_convention": "CRLF_normalized_to_LF"
     },
     {
@@ -1325,12 +1325,27 @@
     },
     {
       "path": "scripts/rule04_final_receipts.py",
-      "sha256": "42e359e743fa428505f06b0b7ba495595f54dc1611c0a0c0bbcc72f3e800b1a1",
+      "sha256": "392624ef5043a9a0f0e33668d00ff3fed6f1e1358250967cbca7dba54d588e96",
       "hash_convention": "CRLF_normalized_to_LF"
     },
     {
       "path": "tests/runtime/test_rule04_final_hardening.py",
-      "sha256": "70942326ecff3af151cd47fa7e4995a96b751bb855949708bf5d9383d26bbb7e",
+      "sha256": "1459d4c73968b3392f6dca6b8ea79ac18f4d09c433bd9dc37120a1ae8b1d4d76",
+      "hash_convention": "CRLF_normalized_to_LF"
+    },
+    {
+      "path": "docs/decisions/NOV28_FOUR_STAGE_MANAGER_RESOLUTION.md",
+      "sha256": "0577cee56359126fb0c205d82b714cecc21670f5e500064fae37f5610339bcf9",
+      "hash_convention": "CRLF_normalized_to_LF"
+    },
+    {
+      "path": "docs/report/NOV28_ARTIFACT_AND_RELEASE_REVIEW.md",
+      "sha256": "e4d470b1734f437204999458a447e7959eadca1d8f8b69949fefd3eb2f4b6501",
+      "hash_convention": "CRLF_normalized_to_LF"
+    },
+    {
+      "path": "docs/report/NOV28_ARTIFACT_AND_RELEASE_REVIEW.json",
+      "sha256": "8a479bcb4e049a3cc7768852a65c76a30ae90ec6aa4db087dcbdd6b807d7a49f",
       "hash_convention": "CRLF_normalized_to_LF"
     }
   ],
