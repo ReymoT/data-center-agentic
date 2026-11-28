@@ -1,5 +1,7 @@
 # Final-input dispatcher preparation — November 26
 
+November 28 current: [Matty resolved the four-stage decision](../decisions/NOV28_FOUR_STAGE_MANAGER_RESOLUTION.md) using Nisha/Ved agreement and his explicit manager direction, without claiming Edison agreed. Four fixed90-pair/600s stages are implemented with complete predecessor-chain authentication;360pairs and21,600states AND transitions total are unchanged. Exact fresh generation/stage approval and actual isolation receiving remain gates; no final RNG or scientific run is dispatched by this change. The current six-page development PDF has been reviewed; final results/reproduction/release remain pending. Earlier dated proposal text below is historical where superseded.
+
 November 27 controller update: [Ved's findings and Matty's direct fixes](../handoffs/RULE04_FINAL_CONTROLLER_HARDENING_NOV27.md) replace the earlier missing-response status. Authorization, provenance, parent, output-tree, no-retry and freeze/limit guards are strengthened;163 scientific bindings remain unchanged. Windows component timing exposes insufficient demonstrated margin for the proposed two-stage layout. A four-stage timing proposal awaits affected agreement and is not implemented. Old request803e96dd is preserved but superseded for corrected code; actual freeze, fresh exact request/approval and final receiving/evaluation remain pending. No new scientific execution.
 
 Matty owns this direct implementation under #242/#244. This is offline code and
@@ -40,17 +42,16 @@ before the fix and passes afterward; accepted input bytes/hashes are unchanged.
    excludes full-case overlap, not every repeated workload. Her actual record and
    the generation receipt are hash-bound. A JSON PASS or URL cannot authenticate
    the person or source of that record; the trusted host must do that explicitly.
-3. **Evaluate in two fixed stages, each freshly authorized.** The accepted
-   original per-stratum case order and three-policy order are retained. The revised
-   proposal uses indices00-19 of each stratum in stage0 and20-39 in stage1: each
-   half is20/20/20 cases (180 pairs). Each stage has exactly
-   10,800 states AND transitions for execution plus replay, for 21,600 combined.
-   Stage 1 requires the authentic complete first-stage receipt, exact same code,
-   inputs and receiving, and verified cleanup. A failed/incomplete stage is not
-   retryable or silently replaced. Unknown partial work is never assumed zero.
+3. **Evaluate in four fixed stages, each freshly authorized.** Each stage takes
+   ten cases from every stratum:00–09,10–19,20–29,30–39. Original within-stratum
+   order and all three policies per case stay unchanged. Each stage has90pairs
+   and exactly5,400states AND transitions; all four total360pairs and21,600states
+   AND transitions. Every stage after0 requires the entire authenticated complete
+   predecessor chain with unchanged code, inputs, receiving and limits. No retry,
+   automatic restart or silent replacement; unknown partial work is not zero.
 
 The host authenticates freeze, exact approval, actual generation/isolation record
-and, for stage 1, actual parent-stage evidence. The request cannot supply an
+and, for stages1–3, the entire actual predecessor chain. The request cannot supply an
 approval callback, command, module or interpreter. The public CLI only drafts or
 inspects; it has no execute action. Earlier consumed IDs cannot be reused.
 
@@ -64,15 +65,14 @@ ceiling. These maxima are not approved run settings. Reservations charge each
 proposal's complete legal-start product before invoking feasibility, even when
 search exits early. They are not actual explored-state measurements.
 
-Each evaluation stage separately declares at most 900 seconds total, at most 60
+Each evaluation stage separately declares exactly600 seconds total, at most 60
 seconds per pair, an observed-output stop threshold at most 256 MiB and a separate
 3-second cleanup allowance. Output monitoring is a threshold, not a filesystem
-quota. Runtime can still exceed the available budget and stop incomplete. Two
-successful 180-pair stages are not promised by this code or by CI.
+quota. Runtime can still exceed the available budget and stop incomplete. Four
+successful90-pair stages are not promised by this code or by CI.
 
-No final-generation or evaluation request is approved here. The new stage layout,
-receiving fields and resource semantics must be reviewed with affected consumers
-and pinned in the actual freeze before any release. The final set is never used
+No final-generation or evaluation request is approved here. The stage-layout decision is resolved by the specific manager instruction above.
+The exact corrected source/request and actual freeze remain required before release. The final set is never used
 to tune rules. If code changes after generation, the equality gate fails rather
 than pretending that the old cases remain unseen under a new system.
 

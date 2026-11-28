@@ -120,18 +120,18 @@ def fixture_loaded():
     return ({"cases": rows}, {}, parsed)
 
 
-def test_fixed_two_stages_have_no_overlap_and_same_total():
+def test_fixed_four_stages_have_no_overlap_and_same_total():
     loaded = fixture_loaded()
     request = {"stage": 0, "parent": None}
     first = f.selection(request, loaded)
-    assert len(first) == 180 and len(set(first)) == 180
+    assert len(first) == 90 and len(set(first)) == 90
     assert first[0] == ("fixture-normal_feasible-00", "rules-v1")
-    assert first[-1] == ("fixture-missing_forecast-19", "greedy_b")
+    assert first[-1] == ("fixture-missing_forecast-09", "greedy_b")
     for stratum in ("normal_feasible", "overloaded_impossible", "missing_forecast"):
-        assert sum(c.startswith(f"fixture-{stratum}-") for c, p in first) == 60
+        assert sum(c.startswith(f"fixture-{stratum}-") for c, p in first) == 30
 
 
-@pytest.mark.parametrize("stage", [True, -1, 2, "0", None])
+@pytest.mark.parametrize("stage", [True, -1, 4, "0", None])
 def test_bad_stage_refused(stage):
     with pytest.raises(ValueError):
         f.selection({"stage": stage}, fixture_loaded())
@@ -157,9 +157,9 @@ def test_second_stage_requires_exact_same_parent_and_cleanup(tmp_path, monkeypat
         freeze_reference="fixture-freeze",
         limits={},
         status="PASS",
-        runs=180,
+        runs=90,
         selected_pairs=[list(p) for p in first],
-        charged_steps=dict(states=10800, transitions=10800),
+        charged_steps=dict(states=5400, transitions=5400),
         code_commit="fixture",
         code_sha256={},
         final_inputs={},
@@ -176,9 +176,9 @@ def test_second_stage_requires_exact_same_parent_and_cleanup(tmp_path, monkeypat
     monkeypatch.setattr(f.receipts, "authenticate_completed", lambda *a, **kw: None)
     request["parent"] = binding(tmp_path / "parent.json", parent)
     second = f.selection(request, loaded)
-    assert len(second) == 180 and not set(first) & set(second)
-    assert all(20 <= int(c.rsplit("-", 1)[1]) <= 39 for c, p in second)
-    assert len(set(first + second)) == 360
+    assert len(second) == 90 and not set(first) & set(second)
+    assert all(10 <= int(c.rsplit("-", 1)[1]) <= 19 for c, p in second)
+    assert len(set(first + second)) == 180
     for key, value in [
         ("status", "FAIL_OR_INCOMPLETE"),
         ("charged_steps", {}),
@@ -427,8 +427,8 @@ def test_saved_stage_join_refuses_missing_pairs_and_source_changes(tmp_path, mon
     monkeypatch.setattr(f.receipts, "authenticate_completed", lambda *a, **kw: None)
     pairs = f.stage_pairs(loaded)
     reports = []
-    for stage in (0, 1):
-        selected = pairs[stage * 180 : (stage + 1) * 180]
+    for stage in range(4):
+        selected = pairs[stage * 90 : (stage + 1) * 90]
         reports.append(
             dict(
                 kind="rule04_complete_stage_receipt_v2",
@@ -439,9 +439,9 @@ def test_saved_stage_join_refuses_missing_pairs_and_source_changes(tmp_path, mon
                 freeze_reference="fixture-freeze",
                 limits={},
                 status="PASS",
-                runs=180,
+                runs=90,
                 selected_pairs=[list(p) for p in selected],
-                charged_steps=dict(states=10800, transitions=10800),
+                charged_steps=dict(states=5400, transitions=5400),
                 final_inputs={},
                 receiving={},
                 code_commit="fixture",
@@ -457,21 +457,22 @@ def test_saved_stage_join_refuses_missing_pairs_and_source_changes(tmp_path, mon
                 },
             )
         )
-    first = binding(tmp_path / "first.json", reports[0])
-    reports[1]["parent"] = first
-    second = binding(tmp_path / "second.json", reports[1])
-    result = f.join_stages(request, first, second)
+    items = []
+    for stage, report in enumerate(reports):
+        report["parent"] = items[-1] if items else None
+        items.append(binding(tmp_path / f"stage{stage}.json", report))
+    result = f.join_stages(request, *items)
     assert result["pairs"] == 360 and len(result["metrics"]) == 360
     assert result["charged_steps"] == dict(states=21600, transitions=21600)
     assert "PENDING_INDEPENDENT_RECEIVING" in result["status"]
-    reports[1]["strata"]["normal_feasible"].pop()
-    second = binding(tmp_path / "second.json", reports[1])
+    reports[3]["strata"]["normal_feasible"].pop()
+    items[3] = binding(tmp_path / "stage3.json", reports[3])
     with pytest.raises(ValueError, match="coverage"):
-        f.join_stages(request, first, second)
-    reports[1]["code_commit"] = "changed"
-    second = binding(tmp_path / "second.json", reports[1])
+        f.join_stages(request, *items)
+    reports[3]["code_commit"] = "changed"
+    items[3] = binding(tmp_path / "stage3.json", reports[3])
     with pytest.raises(ValueError, match="same-freeze"):
-        f.join_stages(request, first, second)
+        f.join_stages(request, *items)
 
 
 def test_final_orchestrator_reproduces_accepted_development_stream_without_final_seed(monkeypatch):

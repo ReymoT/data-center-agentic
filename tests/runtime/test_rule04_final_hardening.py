@@ -39,7 +39,7 @@ def completed(root, directory, report, phase, stage):
         stage=stage,
         authorization_id=ident,
         generation_and_isolation_receiving_authenticated=phase == "evaluate",
-        parent_stage_authenticated=stage == 1,
+        parent_stage_authenticated=stage is not None and stage > 0,
         request_sha256=report["authenticated_request_sha256"],
         code_commit=report["code_commit"],
         freeze_reference=report["freeze_reference"],
@@ -67,7 +67,7 @@ def parent_fixture(tmp_path, monkeypatch):
     root.mkdir()
     monkeypatch.setattr(f, "ROOT", root)
     loaded = fixture_loaded()
-    selected = f.stage_pairs(loaded)[:180]
+    selected = f.stage_pairs(loaded)[:90]
     request = dict(
         stage=1,
         parent=None,
@@ -80,9 +80,9 @@ def parent_fixture(tmp_path, monkeypatch):
         receiving={},
         freeze_reference="fixture-freeze",
         limits=dict(
-            states=10800,
-            transitions=10800,
-            wall_seconds=900,
+            states=5400,
+            transitions=5400,
+            wall_seconds=600,
             case_policy_seconds=60,
             output_bytes=1024 * 1024,
         ),
@@ -122,11 +122,11 @@ def parent_fixture(tmp_path, monkeypatch):
         )
     raw = dict(
         status="PASS",
-        runs=180,
+        runs=90,
         selected_pairs=[list(p) for p in selected],
         scope_complete_only=True,
         authenticated_request_sha256=original,
-        charged_steps=dict(states=10800, transitions=10800),
+        charged_steps=dict(states=5400, transitions=5400),
         parent=None,
         strata=rows,
         supervision=supervision,
@@ -156,7 +156,7 @@ def parent_fixture(tmp_path, monkeypatch):
 
 def test_real_file_parent_requires_metric_tree_and_canonical_host_result(parent_fixture):
     root, request, loaded, report, item = parent_fixture
-    assert len(f.selection(request, loaded)) == 180
+    assert len(f.selection(request, loaded)) == 90
     entry = (
         root.parent
         / "RuleStudy_Run_Ledger"
@@ -363,7 +363,7 @@ def test_rehashed_metadata_tamper_is_rejected_before_evaluation(final_fixture, m
         f.pair(request)
 
 
-def test_host_publishes_bound_two_stage_evidence_and_join(tmp_path, monkeypatch):
+def test_host_publishes_bound_four_stage_evidence_and_join(tmp_path, monkeypatch):
     """Mock only policy/supervisor output; exercise actual host publication/guards."""
     from scripts import rule_study_metrics_core as mc
 
@@ -391,9 +391,9 @@ def test_host_publishes_bound_two_stage_evidence_and_join(tmp_path, monkeypatch)
         receiving={},
         freeze_reference="fixture-freeze",
         limits=dict(
-            states=10800,
-            transitions=10800,
-            wall_seconds=900,
+            states=5400,
+            transitions=5400,
+            wall_seconds=600,
             case_policy_seconds=60,
             output_bytes=256 * 1024 * 1024,
         ),
@@ -406,7 +406,7 @@ def test_host_publishes_bound_two_stage_evidence_and_join(tmp_path, monkeypatch)
             decision="approved",
             protocol_freeze_authenticated=True,
             generation_and_isolation_receiving_authenticated=True,
-            parent_stage_authenticated=subject["stage"] == 1,
+            parent_stage_authenticated=subject["stage"] > 0,
         )
 
     def supervised(command, *args, **kwargs):
@@ -450,12 +450,12 @@ def test_host_publishes_bound_two_stage_evidence_and_join(tmp_path, monkeypatch)
             out / "rollout-report.json",
             dict(
                 status="PASS",
-                runs=180,
+                runs=90,
                 selected_pairs=[list(p) for p in chosen],
                 scope_complete_only=True,
                 authenticated_request_sha256=auth,
                 parent=actual["parent"],
-                charged_steps=dict(states=10800, transitions=10800),
+                charged_steps=dict(states=5400, transitions=5400),
                 strata=grouped,
                 supervision=sup,
             ),
@@ -466,7 +466,7 @@ def test_host_publishes_bound_two_stage_evidence_and_join(tmp_path, monkeypatch)
     ledger = tmp_path / "RuleStudy_Run_Ledger"
     first = None
     items = []
-    for stage in (0, 1):
+    for stage in range(4):
         request["stage"] = stage
         request["parent"] = first
         request["plan"]["proposed_authorization_id"] = f"offline-fixture-stage{stage}"
@@ -478,12 +478,34 @@ def test_host_publishes_bound_two_stage_evidence_and_join(tmp_path, monkeypatch)
         rp = Path(request["plan"]["output_directory"]) / "stage-receipt.json"
         item = dict(path=str(rp), sha256=w.pf.sha(rp.read_bytes()))
         report = w.read_json(rp)
-        assert len(report["supervision"]) == len(report["pair_supervision"]) == 180
+        assert len(report["supervision"]) == len(report["pair_supervision"]) == 90
         assert report["host_supervision"]["cleanup_verified"] is True
         f.validate_stage_receipt(request, item, stage, loaded, first=first)
         items.append(item)
         first = item
     assert f.join_stages(request, *items)["pairs"] == 360
+    # Every later stage authenticates ALL ancestors, not just its latest parent.
+    # Tampering stage 0 must stop a prospective stage 3 even though stage 2's
+    # own wrapper and host result are unchanged.
+    request["stage"] = 3
+    request["parent"] = items[2]
+    assert len(f.selection(request, loaded)) == 90
+    ancestor = Path(items[0]["path"])
+    ancestor.write_text("{}")
+    with pytest.raises(ValueError, match="bound input changed"):
+        f.selection(request, loaded)
+
+
+@pytest.mark.parametrize("count", [0, 1, 2, 3, 5])
+def test_final_join_requires_exactly_four_stages(count):
+    with pytest.raises(ValueError, match="exactly four"):
+        f.join_stages({}, *([{}] * count))
+
+
+@pytest.mark.parametrize("stage", [True, False, -1, 4, "2"])
+def test_final_slots_reject_nonstage_values(tmp_path, stage):
+    with pytest.raises(ValueError, match="fixed final phase/stage"):
+        rr.slot_path(tmp_path, "evaluate", stage)
 
 
 def test_inspect_cli_returns_blocked_for_bad_json(tmp_path, capsys):

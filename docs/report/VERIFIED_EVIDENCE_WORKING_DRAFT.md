@@ -1,4 +1,4 @@
-# Explicit Rules for Safe Simulated Scheduling — Working Report
+# Explicit Rules for Safe Simulated Scheduling â€” Working Report
 
 November 27 controller update: [Ved's findings and Matty's direct fixes](../handoffs/RULE04_FINAL_CONTROLLER_HARDENING_NOV27.md) replace the earlier missing-response status. Authorization, provenance, parent, output-tree, no-retry and freeze/limit guards are strengthened;163 scientific bindings remain unchanged. Windows component timing exposes insufficient demonstrated margin for the proposed two-stage layout. A four-stage timing proposal awaits affected agreement and is not implemented. Old request803e96dd is preserved but superseded for corrected code; actual freeze, fresh exact request/approval and final receiving/evaluation remain pending. No new scientific execution.
 
@@ -40,7 +40,7 @@ Ved Patil. R05 assembler: Nisha. R04/R06 preparation: Matty.
 
 This is the working report for the focused rule-system study, not the final IEEE PDF. The November18 development-evidence-only path is retained as backup, not the primary research scope. Existing implementation and measured development observations remain historical evidence. The scheduler and receiving/demo tooling are implemented. All 202 required finite-domain traces are replayed and independently received, and retained-input/authored accounting is received. Isolated new-case evaluation remains unfinished. Original owner drafts, ratings and source limitations remain preserved. Evidence keys refer to the [index](VERIFIED_EVIDENCE_INDEX.md); final layout, citations, attribution, release checks and submission remain unfinished. [E11,E12]
 
-## Current development table and plot captions — November 27
+## Current development table and plot captions â€” November 27
 
 Use with the accepted [development tables](../evidence/rule04-nov26-receiving/RULE04_TABLES.md)
 and [plot](../evidence/rule04-nov26-receiving/turnaround_vs_impact.svg).
@@ -60,7 +60,7 @@ development observations, not policy superiority or real emissions savings.
 Rules-v1 and Greedy B still have identical recorded outcomes across all 120 cases.
 The saved plot/snapshot and producer implementation are preserved unchanged. [E27]
 
-## Abstract — working text
+## Abstract â€” working text
 
 We ask whether a compact set of explicit rules can reproduce safe, explainable scheduling decisions and generalize to unseen synthetic scenarios. The focused study design lifts rules from permitted illustrative examples and declared assumptions, lowers them into a deterministic discrete scheduler, and independently checks safety and progress within explicit finite bounds. Two authored scenarios cover carbon-aware timing and overloaded or infeasible workloads; failed proposals, attempted fallback and actual execution are kept distinct. The proposed evaluation compares the rule scheduler with Greedy A/B on separately generated synthetic cases after protocol freeze. At this checkpoint the specification, executable scheduler and saved-evidence demo are available. All 202 required primary/authored case-policy traces have complete replay coverage across preserved bounded attempts, with separate-person receiving and explicit property-scope exclusions. Independent accounting receiving covers the retained 120-case development pair and ten authored metric illustrations. The development comparison accounts for all 360 case-policy pairs across a preserved 182-pair incomplete parent and a separately approved successful 178-pair continuation. Independent new-output, source/authority, union and accounting receiving is accepted. Additional Ved-reported AI-assisted static accounting has124PASS/0FAIL/12INFO, and Matty completed a separate fresh Windows hashed-lock/setup/74-fixture compatibility check; neither is independent policy re-execution. [E26] Rules-v1 and Greedy B have identical recorded outcomes, impact and turnaround on all 120 cases; four normal-feasible cases expose a 10-job progress loss against Greedy A. Missing-forecast controls are complete and give identical outcomes across policies. Matched reduction medians are zero. Final/unseen evaluation and clean scientific reproduction remain unperformed; no policy superiority or unseen generalization is demonstrated. Earlier Agent/Plain infrastructure and public technical validations supply historical implementation evidence, not results for this new question. The original source-dependent held-out study was not performed. We therefore make no claim of rule-system generalization, universal safety, human faithfulness, real-site carbon savings or Agent superiority. This draft distinguishes completed evidence from planned methods and unresolved limits. [E1-E12,E16,E19]
 
@@ -143,7 +143,7 @@ ResourceAdvisor; E1]
 
 ## 4. System architecture and algorithms
 
-The current focused-study method is documented in [Reimo’s RULE-05 methods](RULE05_FOCUSED_STUDY_METHODS.md), with [editable research/execution figures](RULE05_WORKFLOW_DIAGRAMS.md) and a [demo-owner handoff](../handoffs/RULE05_DEMO_HANDOFF.md). These cover accepted R01–R09 design, merged scheduler/control behavior, independent verification scope and prospective matched synthetic accounting. Historical architecture below remains context. Required bounded verification is now complete and independently received within scope (#270); partial authored metrics are available (#271), while the later scoped accounting acceptance is recorded in E19 and full unseen evaluation remains pending.
+The current focused-study method is documented in [Reimoâ€™s RULE-05 methods](RULE05_FOCUSED_STUDY_METHODS.md), with [editable research/execution figures](RULE05_WORKFLOW_DIAGRAMS.md) and a [demo-owner handoff](../handoffs/RULE05_DEMO_HANDOFF.md). These cover accepted R01â€“R09 design, merged scheduler/control behavior, independent verification scope and prospective matched synthetic accounting. Historical architecture below remains context. Required bounded verification is now complete and independently received within scope (#270); partial authored metrics are available (#271), while the later scoped accounting acceptance is recorded in E19 and full unseen evaluation remains pending.
 
 ![Final scheduling design; implementation/acceptance status is stated separately](../../architecture/architecture.png)
 
@@ -238,7 +238,7 @@ reference/model compatibility and study forecast adoption remain gated. Source
 interval hypotheses are not silently selected or shifted to improve results.
 [E6, E8, E9]
 
-## 6. Evaluation design — prospective, not executed study results
+## 6. Evaluation design â€” prospective, not executed study results
 
 The planned matrix has 24 core and six withheld-forecast episodes. A/B/C/D have
 one trial each; Plain and Agent have three each, producing 300 planned units.
@@ -338,7 +338,7 @@ research-endpoint improvement. Original excluded-candidate counts are unavailabl
 from the saved definite-row corpus. Existing selected binaries are unchanged;
 an alternative configuration with higher F1 is not silently reselected. [E6]
 
-### 7.4 Held-out findings — not performed
+### 7.4 Held-out findings â€” not performed
 
 The held-out study was not performed in the activated evidence-only delivery. No final held-out accuracy, faithfulness, safety, emissions comparison,
 O04/P07 output or held-out reliability value is reported. Do not insert zeros,
@@ -365,13 +365,13 @@ RUN-cb85f5a3425c, not a new live capture and not a held-out study. The later cb8
 counts in section 7 remain tied to their own source records. Keep run identities
 separate when choosing final figures. [E3, E10]
 
-## 9. Contributions — attribution draft, not completion certification
+## 9. Contributions â€” attribution draft, not completion certification
 
 | Member | Existing responsibilities and evidence | Confirmation still needed |
 | --- | --- | --- |
 | Edison Perez Cash | Classical/learned policies and impact; public model/development-metric records | R03 methods/contribution handoff received (#230); P07 and final acceptance pending |
 | Matty Anderson and Nisha Mahadev Kolekar | Shared research comparison/evaluation; Matty adapter, graph workflow integration, checker/controller, CI and release preparation; Nisha Plain/explanation, independent evaluator and reliability/report assembly | Distinct detailed ownership retained; final R04/R05/R06 and held-out review remain pending |
-| Reimo Tamme | D01–D05 data/scenario/source documentation, S01 simulator and S02 accounting integration; RULE-05 focused methods and editable workflows | Historical R01 retained through #237; focused methods/diagrams/demo handoff supplied for #243; final report/demo integration remains pending |
+| Reimo Tamme | D01â€“D05 data/scenario/source documentation, S01 simulator and S02 accounting integration; RULE-05 focused methods and editable workflows | Historical R01 retained through #237; focused methods/diagrams/demo handoff supplied for #243; final report/demo integration remains pending |
 | Ved Patil | Contracts, graph/retrieval, reference methods and reproduction work | R02 methods reconstructed/received (#235); personal contribution attestation and O04/I03 pending |
 
 Nisha's [repository contribution statement](NISHA_CONTRIBUTIONS.md) is received
@@ -409,7 +409,7 @@ Historical Agent/Plain infrastructure demonstrates selected development behavior
 
 Following Hasan's guidance and Matty's November19 decision, the primary plan is executable explicit rules, independent bounded verification and new synthetic tests against Greedy A/B where feasible. The November18 evidence-only package remains backup. No new test results, model runs, accepted source rights or scientific freeze are inferred from publishing this report update. Accepted adapter/component and retained accounting evidence are preserved. Exact whole-protocol freeze, current source/specification hashes, fresh bounded execution authorization and final isolation remain gates; final report layout, attribution, rights review and submission are separate. [E11,E12]
 
-## Presentation-feedback follow-through — current disposition
+## Presentation-feedback follow-through â€” current disposition
 
 November 22 focused-study disposition (#231):
 
@@ -418,7 +418,7 @@ November 22 focused-study disposition (#231):
 | Grouped ten-fold C/D cross-validation | Future work outside the new critical path. Historical three-fold measurements remain historical; no new refit is claimed. |
 | Explicit violation arithmetic / repair deltas | The rule scheduler emits exact rule/state arithmetic and preserves failed proposals/checks/fallback. The old LLM repair-feedback ablation is not run or claimed. |
 | ML warm-start / expert ranking | Future work; no new ranker, Agent variant or model experiment is added. |
-| Turnaround versus impact | Nisha received the authored arithmetic. Case A: Greedy A mean turnaround 1 slot / 12,000 artificial score-kWh; rules-v1 and Greedy B 1.5 slots / 8,000, one-third lower impact with one-slot extra wait for J1. This is an authored illustration, not an unseen comparison or Pareto frontier. Missed and unfinished overlap; never add them together. Full new-case evaluation remains pending. |
+| Turnaround versus impact | Nisha received the authored arithmetic. Case A: Greedy A mean turnaround 1 slot / 12,000 artificial score-kWh; rules-v1 and Greedy B 1.5 slots / 8,000, one-third lower impact with one-slot extra wait for J1. This is an authored illustration, not an unseen comparison or Pareto frontier. Missed and unfinished overlap; never add them together. The accepted 360-run development comparison is complete: rules-v1 and Greedy B have identical outcomes and all matched reduction medians are zero. Matched turnaround shifts are 0.2454 slots for normal cases (36 each), 0.1667 for overloaded rules-v1 (36) and 0.1714 for overloaded Greedy B (35); positive means later completion. Retain unavailable reasons and artificial units. Final/unseen evaluation remains pending; no six-system Pareto superiority is claimed. |
 
 Reimo and Nisha carry these dispositions into the report; Edison and Ved carry them into the demo. This table records implemented mechanisms versus pending/future experiments, not unseen-case findings. The earlier proposal history below is retained, not reactivated.
 
