@@ -1,7 +1,5 @@
 Teammates and roles
 
-November 28 current: [Matty resolved the four-stage decision](docs/decisions/NOV28_FOUR_STAGE_MANAGER_RESOLUTION.md) using Nisha/Ved agreement and his explicit manager direction, without claiming Edison agreed. Four fixed90-pair/600s stages are implemented with complete predecessor-chain authentication;360pairs and21,600states AND transitions total are unchanged. Exact fresh generation/stage approval and actual isolation receiving remain gates; no final RNG or scientific run is dispatched by this change. The current six-page development PDF has been reviewed; final results/reproduction/release remain pending. Earlier dated proposal text below is historical where superseded.
-
 - Edison Perez Cash: energy and carbon calculations, greedy scheduling references, and trained decision-tree and random-forest policies (E2).
 - Matty Anderson and Nisha Mahadev Kolekar: the LangGraph agent and plain-LLM comparison, verification and safety, evidence-based explanations, integration, evaluation and reporting (E4-E6).
 - Reimo Tamme: source data, synthetic jobs, scenario splits and the simulator, working with Ved on E1 and E3.
@@ -10,6 +8,8 @@ November 28 current: [Matty resolved the four-stage decision](docs/decisions/NOV
 All teammates contribute their technical sections, interface coordination and results. Matty and Nisha share the research responsibilities listed above; their detailed implementation duties are divided in the [responsibility checklist](docs/team/03_RESPONSIBILITY_CHECKLIST.md). The package's detailed lead allocations remain recorded under Q12.
 
 # Data Center Sustainability Agent
+
+November 28 current: [Matty resolved the four-stage decision](docs/decisions/NOV28_FOUR_STAGE_MANAGER_RESOLUTION.md) using Nisha/Ved agreement and his explicit manager direction, without claiming Edison agreed. Four fixed90-pair/600s stages are implemented with complete predecessor-chain authentication;360pairs and21,600states AND transitions total are unchanged. Exact fresh generation/stage approval and actual isolation receiving remain gates; no final RNG or scientific run is dispatched by this change. The current six-page development PDF has been reviewed; final results/reproduction/release remain pending. Earlier dated proposal text below is historical where superseded.
 
 November 27 controller update: [Ved's findings and Matty's direct fixes](docs/handoffs/RULE04_FINAL_CONTROLLER_HARDENING_NOV27.md) replace the earlier missing-response status. Authorization, provenance, parent, output-tree, no-retry and freeze/limit guards are strengthened;163 scientific bindings remain unchanged. Windows component timing exposes insufficient demonstrated margin for the proposed two-stage layout. A four-stage timing proposal awaits affected agreement and is not implemented. Old request803e96dd is preserved but superseded for corrected code; actual freeze, fresh exact request/approval and final receiving/evaluation remain pending. No new scientific execution.
 
@@ -49,9 +49,9 @@ Original team-written code is licensed under [Apache-2.0](LICENSE), with the [sc
 
 November 19 active plan: [the focused rule-system study](docs/decisions/NOV19_RULE_STUDY_PLAN.md) supersedes the November 18 evidence-only baseline as our primary delivery. Missing source permissions/provenance/verified inputs prevented the original held-out study; Professor Hasan recommended lifting explicit rules from representative permitted examples, lowering them into an executable discrete scheduler and independently verifying safety and progress. We will demonstrate two scenarios and, after frozen-protocol authorization, test on new independently authored synthetic cases against compatible Greedy A/B references. Core work is due November 25, fixes/reproduction November 26-27 and audited candidate November 28. Start now; these are deadlines, not start dates. The evidence-only package remains backup. The original research question is unanswered; no new results, source approval or model runs are claimed. Earlier dated status entries below are historical where superseded.
 
-November 20 implementation receiving: Nisha’s independent verifier harness is merged through PR #250; this is not verification of the actual rule scheduler. Ved has accepted the adapter contract, while his executable handoff remains pending. Edison’s response is now received as recorded below. Matty’s [offline timeout rehearsal](docs/rule_study/OFFLINE_SUPERVISOR_PREPARATION.md) tests dummy processes only. Actual study dispatch, authenticated evidence and final results remain pending.
+November 20 implementation receiving: Nishaâ€™s independent verifier harness is merged through PR #250; this is not verification of the actual rule scheduler. Ved has accepted the adapter contract, while his executable handoff remains pending. Edisonâ€™s response is now received as recorded below. Mattyâ€™s [offline timeout rehearsal](docs/rule_study/OFFLINE_SUPERVISOR_PREPARATION.md) tests dummy processes only. Actual study dispatch, authenticated evidence and final results remain pending.
 
-November 20 generator receiving: Edison’s exact review-2 response is received. The development-only synthetic generator is implemented and fixture-tested against the independent case checker. Final generation remains disabled pending the frozen-code single-use dispatcher and exact authorization; metrics/accounting and actual policy verification remain pending. See [generator receiving](docs/rule_study/RULE04_GENERATOR_RECEIVING.md).
+November 20 generator receiving: Edisonâ€™s exact review-2 response is received. The development-only synthetic generator is implemented and fixture-tested against the independent case checker. Final generation remains disabled pending the frozen-code single-use dispatcher and exact authorization; metrics/accounting and actual policy verification remain pending. See [generator receiving](docs/rule_study/RULE04_GENERATOR_RECEIVING.md).
 
 November 18 active delivery: [Matty explicitly activated development-evidence-only delivery](docs/decisions/NOV18_EVIDENCE_ONLY_ACTIVATION.md). Finish the report and saved-evidence demo from existing permitted public/sanitized records without waiting for Reimo or new source processing. The planned held-out study remains unexecuted and the research question unanswered. Source B1-B3 remain unresolved, B4 provisional; no new data/model/solver/training operation is authorized. This supersedes earlier inactive-contingency/November 22 wait statements for the active delivery scope; historical records remain preserved.
 
@@ -180,10 +180,10 @@ and the complete public-fixture Plain/Agent episodes passed replay.
 Nisha's [November 2 course report](docs/decisions/Q13_COURSE_UPDATE_2026-11-02.md)
 places Group 15's presentation on November 16, with 15 minutes plus Q&A, and
 requires email submission at least two days earlier and one Canvas upload.
-Internal targets are deck review November 9â€“11, rehearsal by November 13 and
+Internal targets are deck review November 9Ã¢â‚¬â€œ11, rehearsal by November 13 and
 submission by November 14. The December 2 demo permits live, recorded or screenshot
 delivery. The newer [official report update](docs/decisions/Q13_OFFICIAL_REPORT_2026-11-02.md)
-requires 5â€“10 IEEE conference pages and one PDF, superseding the earlier 15â€“20-page
+requires 5Ã¢â‚¬â€œ10 IEEE conference pages and one PDF, superseding the earlier 15Ã¢â‚¬â€œ20-page
 plan. Nisha's [November 4 confirmation](https://github.com/ReymoT/data-center-agentic/issues/16#issuecomment-6639775165)
 reports project number 21 and December 9 at 11:59 pm. Her [November 20 update](docs/decisions/Q13_NOV20_COURSE_AND_LICENSE_RECEIVING.md) confirms Arizona time and the public-repository requirement. The team license choice and release checks remain pending. December 7 remains the internal report submission target.
 These are attributed course reports, not direct assistant access to Canvas.
