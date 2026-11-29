@@ -1,5 +1,8 @@
 # Verified-evidence assembly index
 
+November 29: [the accepted final report/results](final-nov29/README.md) supersede earlier pending-final wording. Final 120 cases / 360 runs and Nisha's separate combined numeric check are accepted; zero numeric differences. The eight-page shared-source PDF is compiled and visually reviewed. Original development findings and scientific evidence are preserved. Policy reproduction NOT_PERFORMED; course submission NOT_SUBMITTED.
+
+
 November 28: [current PDF/demo and release review](NOV28_ARTIFACT_AND_RELEASE_REVIEW.md) completes the six-page development-report handoff/version check and all four feedback dispositions. Final scientific findings, reproduction and release acceptance remain separate. No completed receiving is requested again.
 
 November 26 later: [Ved's scoped static receiving and Matty's native compatibility](../handoffs/RULE06_VED_STATIC_AND_NATIVE_RECEIVING_NOV26.md) are accepted within their stated scopes. Ved reports124PASS/0FAIL/12INFO for retained360-pair accounting; Matty's fresh Windows hashed-lock, setup and74 ordinary fixture checks pass. These do not establish independent policy reproduction or final evaluation. Original failures and scoped attribution remain preserved. The pending generation request stays pinned to executable sourcebc7cd6c5; this documentation update changes no request bytes or controlled runtime hashes.

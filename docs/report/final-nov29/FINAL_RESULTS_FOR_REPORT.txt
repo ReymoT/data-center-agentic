@@ -1,0 +1,23 @@
+ACCEPTED FINAL SYNTHETIC RESULTS - REPORT HANDOFF
+
+All 360 case-policy runs over 120 new synthetic cases are complete and independently received. Three policies were compared: Rules-v1, Greedy A and Greedy B. There are 40 cases in each stratum and 40 runs for each policy/stratum. The four exact approvals, consumed IDs, original outputs and independent stage/combined receiving records are preserved. No independent policy re-execution was performed.
+
+Observed execution safety: no recorded execution violations or capacity breaches in this finite sample. This is not a universal safety or progress proof. Evaluation P1 and S4 remain NOT_RUN as recorded.
+
+Normal feasible: 114 jobs per policy. Rules-v1 and Greedy B each complete 111 and leave 3 unfinished in cases 00 and 39. Greedy A completes all 114. Completed-job turnaround means are 1.748 slots versus 1.596, with denominators 111 versus 114. Job-impact totals are 507,000 / 511,000 / 555,000 for Rules-v1 / Greedy B / Greedy A. These totals cover unequal completed work and are NOT savings estimates.
+
+Overloaded: 142 jobs per policy, with 51 completed and 91 unfinished. All 40 runs record a blocked decision for each policy. Completed-job turnaround is 1.941 slots for Rules-v1 and Greedy B versus 1.745 for Greedy A, n=51. Job-impact totals of 282,000 versus 299,000 are descriptive; report the matched per-case comparison for savings claims.
+
+Missing forecast: all 124 jobs complete for each policy. Turnaround is 1.581 slots, n=124, and artificial job impact is 634,000 for every policy. This is a control, not a policy ranking.
+
+Equal-work comparisons against Greedy A:
+- Normal: 38/40 cases are eligible; exclude cases 00 and 39 for different job outcomes. Rules-v1: 11 lower, 27 equal, 0 higher. Greedy B: 10 lower, 28 equal, 0 higher. Median reduction is 0; maximum is 37.5%. Matched mean turnaround shift is +0.1206 slots, n=38.
+- Overloaded: 37/40 eligible; 3 cases have nonpositive Greedy A impact. Both policies: 8 lower, 29 equal, 0 higher. Median reduction is 0; maximum is 66.67%. Shift is +0.1892 slots, n=37.
+- Missing forecast: 40/40 eligible, all reductions 0; control only.
+Fractions in JSON must be multiplied by 100 for percentage display. Report unavailable cases and reasons.
+
+Rules-v1 and Greedy B differ in the selected metrics on 2 of 120 final cases, 28 and 32. Case 28 impacts are 13,000 / 15,000 / 16,000 for Rules-v1 / Greedy B / Greedy A. Case 32 impacts are 10,000 / 12,000 / 12,000, with all four jobs complete. Aggregate timing vectors match, but individual timings do not: Rules-v1 starts J2 at 2 and J4 at 1; both greedies start J2 at 1 and J4 at 2. Preserve these observations without retuning. The development-only identity findings remain scoped to development.
+
+Appropriate conclusion: explicit rules yielded safe recorded executions in these sampled synthetic cases and reduced the artificial objective in a minority of equal-work comparisons, with zero median reduction and latency/progress limitations. The evidence does not establish universal progress, broad generalization or an answer to the original ontology-agent-versus-plain-LLM question. Scores are artificial, not physical emissions.
+
+Next: integrate the accepted final table/figure/results/conclusion separately from development findings. Preserve all four professor-feedback dispositions and equal member contributions. Compile and visually review the 5-10-page IEEE PDF, refresh factual README/architecture/status once, audit the public package and license/notices/private-data boundary, and retain the actual submission receipt. Demo ownership remains Edison and Ved. No further evaluation or repeated numeric receiving is requested.

@@ -1,0 +1,1052 @@
+[
+  {
+    "case_id": "final-normal_feasible-01",
+    "policy": "rules-v1",
+    "stratum": "normal_feasible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-normal_feasible-02",
+    "policy": "rules-v1",
+    "stratum": "normal_feasible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-normal_feasible-03",
+    "policy": "rules-v1",
+    "stratum": "normal_feasible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-normal_feasible-04",
+    "policy": "rules-v1",
+    "stratum": "normal_feasible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-normal_feasible-05",
+    "policy": "rules-v1",
+    "stratum": "normal_feasible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-normal_feasible-06",
+    "policy": "rules-v1",
+    "stratum": "normal_feasible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-normal_feasible-07",
+    "policy": "rules-v1",
+    "stratum": "normal_feasible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-normal_feasible-08",
+    "policy": "rules-v1",
+    "stratum": "normal_feasible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-normal_feasible-09",
+    "policy": "rules-v1",
+    "stratum": "normal_feasible",
+    "turnaround_shift_slots": -0.33333333333333304,
+    "reduction_percent": 12.0
+  },
+  {
+    "case_id": "final-normal_feasible-10",
+    "policy": "rules-v1",
+    "stratum": "normal_feasible",
+    "turnaround_shift_slots": 0.6666666666666665,
+    "reduction_percent": 37.5
+  },
+  {
+    "case_id": "final-normal_feasible-11",
+    "policy": "rules-v1",
+    "stratum": "normal_feasible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-normal_feasible-12",
+    "policy": "rules-v1",
+    "stratum": "normal_feasible",
+    "turnaround_shift_slots": 1.0,
+    "reduction_percent": 33.33333333333333
+  },
+  {
+    "case_id": "final-normal_feasible-13",
+    "policy": "rules-v1",
+    "stratum": "normal_feasible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-normal_feasible-14",
+    "policy": "rules-v1",
+    "stratum": "normal_feasible",
+    "turnaround_shift_slots": 0.5,
+    "reduction_percent": 25.0
+  },
+  {
+    "case_id": "final-normal_feasible-15",
+    "policy": "rules-v1",
+    "stratum": "normal_feasible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-normal_feasible-16",
+    "policy": "rules-v1",
+    "stratum": "normal_feasible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-normal_feasible-17",
+    "policy": "rules-v1",
+    "stratum": "normal_feasible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-normal_feasible-18",
+    "policy": "rules-v1",
+    "stratum": "normal_feasible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-normal_feasible-19",
+    "policy": "rules-v1",
+    "stratum": "normal_feasible",
+    "turnaround_shift_slots": 0.5,
+    "reduction_percent": 5.263157894736842
+  },
+  {
+    "case_id": "final-normal_feasible-20",
+    "policy": "rules-v1",
+    "stratum": "normal_feasible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-normal_feasible-21",
+    "policy": "rules-v1",
+    "stratum": "normal_feasible",
+    "turnaround_shift_slots": 0.5,
+    "reduction_percent": 10.0
+  },
+  {
+    "case_id": "final-normal_feasible-22",
+    "policy": "rules-v1",
+    "stratum": "normal_feasible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-normal_feasible-23",
+    "policy": "rules-v1",
+    "stratum": "normal_feasible",
+    "turnaround_shift_slots": 0.5,
+    "reduction_percent": 28.57142857142857
+  },
+  {
+    "case_id": "final-normal_feasible-24",
+    "policy": "rules-v1",
+    "stratum": "normal_feasible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-normal_feasible-25",
+    "policy": "rules-v1",
+    "stratum": "normal_feasible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-normal_feasible-26",
+    "policy": "rules-v1",
+    "stratum": "normal_feasible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-normal_feasible-27",
+    "policy": "rules-v1",
+    "stratum": "normal_feasible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-normal_feasible-28",
+    "policy": "rules-v1",
+    "stratum": "normal_feasible",
+    "turnaround_shift_slots": 0.6666666666666667,
+    "reduction_percent": 18.75
+  },
+  {
+    "case_id": "final-normal_feasible-29",
+    "policy": "rules-v1",
+    "stratum": "normal_feasible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-normal_feasible-30",
+    "policy": "rules-v1",
+    "stratum": "normal_feasible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-normal_feasible-31",
+    "policy": "rules-v1",
+    "stratum": "normal_feasible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-normal_feasible-32",
+    "policy": "rules-v1",
+    "stratum": "normal_feasible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 16.666666666666664
+  },
+  {
+    "case_id": "final-normal_feasible-33",
+    "policy": "rules-v1",
+    "stratum": "normal_feasible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-normal_feasible-34",
+    "policy": "rules-v1",
+    "stratum": "normal_feasible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-normal_feasible-35",
+    "policy": "rules-v1",
+    "stratum": "normal_feasible",
+    "turnaround_shift_slots": 0.33333333333333326,
+    "reduction_percent": 6.25
+  },
+  {
+    "case_id": "final-normal_feasible-36",
+    "policy": "rules-v1",
+    "stratum": "normal_feasible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-normal_feasible-37",
+    "policy": "rules-v1",
+    "stratum": "normal_feasible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-normal_feasible-38",
+    "policy": "rules-v1",
+    "stratum": "normal_feasible",
+    "turnaround_shift_slots": 0.25,
+    "reduction_percent": 8.333333333333332
+  },
+  {
+    "case_id": "final-normal_feasible-01",
+    "policy": "greedy_b",
+    "stratum": "normal_feasible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-normal_feasible-02",
+    "policy": "greedy_b",
+    "stratum": "normal_feasible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-normal_feasible-03",
+    "policy": "greedy_b",
+    "stratum": "normal_feasible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-normal_feasible-04",
+    "policy": "greedy_b",
+    "stratum": "normal_feasible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-normal_feasible-05",
+    "policy": "greedy_b",
+    "stratum": "normal_feasible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-normal_feasible-06",
+    "policy": "greedy_b",
+    "stratum": "normal_feasible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-normal_feasible-07",
+    "policy": "greedy_b",
+    "stratum": "normal_feasible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-normal_feasible-08",
+    "policy": "greedy_b",
+    "stratum": "normal_feasible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-normal_feasible-09",
+    "policy": "greedy_b",
+    "stratum": "normal_feasible",
+    "turnaround_shift_slots": -0.33333333333333304,
+    "reduction_percent": 12.0
+  },
+  {
+    "case_id": "final-normal_feasible-10",
+    "policy": "greedy_b",
+    "stratum": "normal_feasible",
+    "turnaround_shift_slots": 0.6666666666666665,
+    "reduction_percent": 37.5
+  },
+  {
+    "case_id": "final-normal_feasible-11",
+    "policy": "greedy_b",
+    "stratum": "normal_feasible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-normal_feasible-12",
+    "policy": "greedy_b",
+    "stratum": "normal_feasible",
+    "turnaround_shift_slots": 1.0,
+    "reduction_percent": 33.33333333333333
+  },
+  {
+    "case_id": "final-normal_feasible-13",
+    "policy": "greedy_b",
+    "stratum": "normal_feasible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-normal_feasible-14",
+    "policy": "greedy_b",
+    "stratum": "normal_feasible",
+    "turnaround_shift_slots": 0.5,
+    "reduction_percent": 25.0
+  },
+  {
+    "case_id": "final-normal_feasible-15",
+    "policy": "greedy_b",
+    "stratum": "normal_feasible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-normal_feasible-16",
+    "policy": "greedy_b",
+    "stratum": "normal_feasible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-normal_feasible-17",
+    "policy": "greedy_b",
+    "stratum": "normal_feasible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-normal_feasible-18",
+    "policy": "greedy_b",
+    "stratum": "normal_feasible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-normal_feasible-19",
+    "policy": "greedy_b",
+    "stratum": "normal_feasible",
+    "turnaround_shift_slots": 0.5,
+    "reduction_percent": 5.263157894736842
+  },
+  {
+    "case_id": "final-normal_feasible-20",
+    "policy": "greedy_b",
+    "stratum": "normal_feasible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-normal_feasible-21",
+    "policy": "greedy_b",
+    "stratum": "normal_feasible",
+    "turnaround_shift_slots": 0.5,
+    "reduction_percent": 10.0
+  },
+  {
+    "case_id": "final-normal_feasible-22",
+    "policy": "greedy_b",
+    "stratum": "normal_feasible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-normal_feasible-23",
+    "policy": "greedy_b",
+    "stratum": "normal_feasible",
+    "turnaround_shift_slots": 0.5,
+    "reduction_percent": 28.57142857142857
+  },
+  {
+    "case_id": "final-normal_feasible-24",
+    "policy": "greedy_b",
+    "stratum": "normal_feasible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-normal_feasible-25",
+    "policy": "greedy_b",
+    "stratum": "normal_feasible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-normal_feasible-26",
+    "policy": "greedy_b",
+    "stratum": "normal_feasible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-normal_feasible-27",
+    "policy": "greedy_b",
+    "stratum": "normal_feasible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-normal_feasible-28",
+    "policy": "greedy_b",
+    "stratum": "normal_feasible",
+    "turnaround_shift_slots": 0.6666666666666667,
+    "reduction_percent": 6.25
+  },
+  {
+    "case_id": "final-normal_feasible-29",
+    "policy": "greedy_b",
+    "stratum": "normal_feasible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-normal_feasible-30",
+    "policy": "greedy_b",
+    "stratum": "normal_feasible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-normal_feasible-31",
+    "policy": "greedy_b",
+    "stratum": "normal_feasible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-normal_feasible-32",
+    "policy": "greedy_b",
+    "stratum": "normal_feasible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-normal_feasible-33",
+    "policy": "greedy_b",
+    "stratum": "normal_feasible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-normal_feasible-34",
+    "policy": "greedy_b",
+    "stratum": "normal_feasible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-normal_feasible-35",
+    "policy": "greedy_b",
+    "stratum": "normal_feasible",
+    "turnaround_shift_slots": 0.33333333333333326,
+    "reduction_percent": 6.25
+  },
+  {
+    "case_id": "final-normal_feasible-36",
+    "policy": "greedy_b",
+    "stratum": "normal_feasible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-normal_feasible-37",
+    "policy": "greedy_b",
+    "stratum": "normal_feasible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-normal_feasible-38",
+    "policy": "greedy_b",
+    "stratum": "normal_feasible",
+    "turnaround_shift_slots": 0.25,
+    "reduction_percent": 8.333333333333332
+  },
+  {
+    "case_id": "final-overloaded_impossible-00",
+    "policy": "rules-v1",
+    "stratum": "overloaded_impossible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-overloaded_impossible-01",
+    "policy": "rules-v1",
+    "stratum": "overloaded_impossible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-overloaded_impossible-02",
+    "policy": "rules-v1",
+    "stratum": "overloaded_impossible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-overloaded_impossible-03",
+    "policy": "rules-v1",
+    "stratum": "overloaded_impossible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-overloaded_impossible-04",
+    "policy": "rules-v1",
+    "stratum": "overloaded_impossible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-overloaded_impossible-05",
+    "policy": "rules-v1",
+    "stratum": "overloaded_impossible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-overloaded_impossible-06",
+    "policy": "rules-v1",
+    "stratum": "overloaded_impossible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-overloaded_impossible-07",
+    "policy": "rules-v1",
+    "stratum": "overloaded_impossible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-overloaded_impossible-08",
+    "policy": "rules-v1",
+    "stratum": "overloaded_impossible",
+    "turnaround_shift_slots": 1.5,
+    "reduction_percent": 28.57142857142857
+  },
+  {
+    "case_id": "final-overloaded_impossible-10",
+    "policy": "rules-v1",
+    "stratum": "overloaded_impossible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-overloaded_impossible-11",
+    "policy": "rules-v1",
+    "stratum": "overloaded_impossible",
+    "turnaround_shift_slots": 1.0,
+    "reduction_percent": 66.66666666666666
+  },
+  {
+    "case_id": "final-overloaded_impossible-12",
+    "policy": "rules-v1",
+    "stratum": "overloaded_impossible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-overloaded_impossible-13",
+    "policy": "rules-v1",
+    "stratum": "overloaded_impossible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-overloaded_impossible-14",
+    "policy": "rules-v1",
+    "stratum": "overloaded_impossible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-overloaded_impossible-15",
+    "policy": "rules-v1",
+    "stratum": "overloaded_impossible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-overloaded_impossible-16",
+    "policy": "rules-v1",
+    "stratum": "overloaded_impossible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-overloaded_impossible-18",
+    "policy": "rules-v1",
+    "stratum": "overloaded_impossible",
+    "turnaround_shift_slots": 1.0,
+    "reduction_percent": 50.0
+  },
+  {
+    "case_id": "final-overloaded_impossible-19",
+    "policy": "rules-v1",
+    "stratum": "overloaded_impossible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-overloaded_impossible-20",
+    "policy": "rules-v1",
+    "stratum": "overloaded_impossible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-overloaded_impossible-21",
+    "policy": "rules-v1",
+    "stratum": "overloaded_impossible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-overloaded_impossible-22",
+    "policy": "rules-v1",
+    "stratum": "overloaded_impossible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-overloaded_impossible-23",
+    "policy": "rules-v1",
+    "stratum": "overloaded_impossible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-overloaded_impossible-24",
+    "policy": "rules-v1",
+    "stratum": "overloaded_impossible",
+    "turnaround_shift_slots": 0.5,
+    "reduction_percent": 9.090909090909092
+  },
+  {
+    "case_id": "final-overloaded_impossible-25",
+    "policy": "rules-v1",
+    "stratum": "overloaded_impossible",
+    "turnaround_shift_slots": 0.5,
+    "reduction_percent": 13.333333333333334
+  },
+  {
+    "case_id": "final-overloaded_impossible-26",
+    "policy": "rules-v1",
+    "stratum": "overloaded_impossible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-overloaded_impossible-27",
+    "policy": "rules-v1",
+    "stratum": "overloaded_impossible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-overloaded_impossible-28",
+    "policy": "rules-v1",
+    "stratum": "overloaded_impossible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-overloaded_impossible-29",
+    "policy": "rules-v1",
+    "stratum": "overloaded_impossible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-overloaded_impossible-30",
+    "policy": "rules-v1",
+    "stratum": "overloaded_impossible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-overloaded_impossible-31",
+    "policy": "rules-v1",
+    "stratum": "overloaded_impossible",
+    "turnaround_shift_slots": 1.0,
+    "reduction_percent": 20.0
+  },
+  {
+    "case_id": "final-overloaded_impossible-32",
+    "policy": "rules-v1",
+    "stratum": "overloaded_impossible",
+    "turnaround_shift_slots": 1.0,
+    "reduction_percent": 25.0
+  },
+  {
+    "case_id": "final-overloaded_impossible-34",
+    "policy": "rules-v1",
+    "stratum": "overloaded_impossible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-overloaded_impossible-35",
+    "policy": "rules-v1",
+    "stratum": "overloaded_impossible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-overloaded_impossible-36",
+    "policy": "rules-v1",
+    "stratum": "overloaded_impossible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-overloaded_impossible-37",
+    "policy": "rules-v1",
+    "stratum": "overloaded_impossible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-overloaded_impossible-38",
+    "policy": "rules-v1",
+    "stratum": "overloaded_impossible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-overloaded_impossible-39",
+    "policy": "rules-v1",
+    "stratum": "overloaded_impossible",
+    "turnaround_shift_slots": 0.5,
+    "reduction_percent": 11.11111111111111
+  },
+  {
+    "case_id": "final-overloaded_impossible-00",
+    "policy": "greedy_b",
+    "stratum": "overloaded_impossible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-overloaded_impossible-01",
+    "policy": "greedy_b",
+    "stratum": "overloaded_impossible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-overloaded_impossible-02",
+    "policy": "greedy_b",
+    "stratum": "overloaded_impossible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-overloaded_impossible-03",
+    "policy": "greedy_b",
+    "stratum": "overloaded_impossible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-overloaded_impossible-04",
+    "policy": "greedy_b",
+    "stratum": "overloaded_impossible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-overloaded_impossible-05",
+    "policy": "greedy_b",
+    "stratum": "overloaded_impossible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-overloaded_impossible-06",
+    "policy": "greedy_b",
+    "stratum": "overloaded_impossible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-overloaded_impossible-07",
+    "policy": "greedy_b",
+    "stratum": "overloaded_impossible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-overloaded_impossible-08",
+    "policy": "greedy_b",
+    "stratum": "overloaded_impossible",
+    "turnaround_shift_slots": 1.5,
+    "reduction_percent": 28.57142857142857
+  },
+  {
+    "case_id": "final-overloaded_impossible-10",
+    "policy": "greedy_b",
+    "stratum": "overloaded_impossible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-overloaded_impossible-11",
+    "policy": "greedy_b",
+    "stratum": "overloaded_impossible",
+    "turnaround_shift_slots": 1.0,
+    "reduction_percent": 66.66666666666666
+  },
+  {
+    "case_id": "final-overloaded_impossible-12",
+    "policy": "greedy_b",
+    "stratum": "overloaded_impossible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-overloaded_impossible-13",
+    "policy": "greedy_b",
+    "stratum": "overloaded_impossible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-overloaded_impossible-14",
+    "policy": "greedy_b",
+    "stratum": "overloaded_impossible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-overloaded_impossible-15",
+    "policy": "greedy_b",
+    "stratum": "overloaded_impossible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-overloaded_impossible-16",
+    "policy": "greedy_b",
+    "stratum": "overloaded_impossible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-overloaded_impossible-18",
+    "policy": "greedy_b",
+    "stratum": "overloaded_impossible",
+    "turnaround_shift_slots": 1.0,
+    "reduction_percent": 50.0
+  },
+  {
+    "case_id": "final-overloaded_impossible-19",
+    "policy": "greedy_b",
+    "stratum": "overloaded_impossible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-overloaded_impossible-20",
+    "policy": "greedy_b",
+    "stratum": "overloaded_impossible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-overloaded_impossible-21",
+    "policy": "greedy_b",
+    "stratum": "overloaded_impossible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-overloaded_impossible-22",
+    "policy": "greedy_b",
+    "stratum": "overloaded_impossible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-overloaded_impossible-23",
+    "policy": "greedy_b",
+    "stratum": "overloaded_impossible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-overloaded_impossible-24",
+    "policy": "greedy_b",
+    "stratum": "overloaded_impossible",
+    "turnaround_shift_slots": 0.5,
+    "reduction_percent": 9.090909090909092
+  },
+  {
+    "case_id": "final-overloaded_impossible-25",
+    "policy": "greedy_b",
+    "stratum": "overloaded_impossible",
+    "turnaround_shift_slots": 0.5,
+    "reduction_percent": 13.333333333333334
+  },
+  {
+    "case_id": "final-overloaded_impossible-26",
+    "policy": "greedy_b",
+    "stratum": "overloaded_impossible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-overloaded_impossible-27",
+    "policy": "greedy_b",
+    "stratum": "overloaded_impossible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-overloaded_impossible-28",
+    "policy": "greedy_b",
+    "stratum": "overloaded_impossible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-overloaded_impossible-29",
+    "policy": "greedy_b",
+    "stratum": "overloaded_impossible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-overloaded_impossible-30",
+    "policy": "greedy_b",
+    "stratum": "overloaded_impossible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-overloaded_impossible-31",
+    "policy": "greedy_b",
+    "stratum": "overloaded_impossible",
+    "turnaround_shift_slots": 1.0,
+    "reduction_percent": 20.0
+  },
+  {
+    "case_id": "final-overloaded_impossible-32",
+    "policy": "greedy_b",
+    "stratum": "overloaded_impossible",
+    "turnaround_shift_slots": 1.0,
+    "reduction_percent": 25.0
+  },
+  {
+    "case_id": "final-overloaded_impossible-34",
+    "policy": "greedy_b",
+    "stratum": "overloaded_impossible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-overloaded_impossible-35",
+    "policy": "greedy_b",
+    "stratum": "overloaded_impossible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-overloaded_impossible-36",
+    "policy": "greedy_b",
+    "stratum": "overloaded_impossible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-overloaded_impossible-37",
+    "policy": "greedy_b",
+    "stratum": "overloaded_impossible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-overloaded_impossible-38",
+    "policy": "greedy_b",
+    "stratum": "overloaded_impossible",
+    "turnaround_shift_slots": 0.0,
+    "reduction_percent": 0.0
+  },
+  {
+    "case_id": "final-overloaded_impossible-39",
+    "policy": "greedy_b",
+    "stratum": "overloaded_impossible",
+    "turnaround_shift_slots": 0.5,
+    "reduction_percent": 11.11111111111111
+  }
+]

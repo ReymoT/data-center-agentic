@@ -35,7 +35,7 @@
     },
     {
       "path": "docs/ARCHITECTURE.md",
-      "sha256": "c634c14748db60cdb3a5f5fa4db20e21786a7b3b4a4f5b697e0a7fee53762854",
+      "sha256": "39ec14a1b8893587ebd5d31782a1595dbfe8eff2a6f4dbefd8bd37d701bc4948",
       "hash_convention": "CRLF_normalized_to_LF"
     },
     {
@@ -45,7 +45,7 @@
     },
     {
       "path": "docs/PROJECT_PLAN.md",
-      "sha256": "91f14b18264a19319f86c2aa142c7e8216a35835fbb9a6eff44de29b7ddb919f",
+      "sha256": "28d7b02478bda6e004b49f0bb1f748b9868f489fd0dab7faa138e12c743a67bd",
       "hash_convention": "CRLF_normalized_to_LF"
     },
     {
@@ -200,7 +200,7 @@
     },
     {
       "path": "docs/report/README.md",
-      "sha256": "369d0aaac5f1d7f084f4b54f8245d05d131ef9c61bef0fc25e8275ef94740ff7",
+      "sha256": "333de16e0560ef97c0044e4c4ed131de50868a6273fb7d852cba8a527359c643",
       "hash_convention": "CRLF_normalized_to_LF"
     },
     {
@@ -215,12 +215,12 @@
     },
     {
       "path": "docs/report/VERIFIED_EVIDENCE_INDEX.md",
-      "sha256": "49ffb1cfe741c44624386abf3fba9fb5ebc3e38c8a4999176cd59a6ca1e96d13",
+      "sha256": "ae8630a56a1c73032efeb2ae886a16ecc5c985fa00a6550dc05136142714fc63",
       "hash_convention": "CRLF_normalized_to_LF"
     },
     {
       "path": "docs/report/VERIFIED_EVIDENCE_WORKING_DRAFT.md",
-      "sha256": "f9a3234e6528cee839bc573132eab2d432037ba866f6129bdd326de30381fcb5",
+      "sha256": "343f3fba2ef189b755502ae82b89934b70695864e9e4e1dbd45112fc3f83199b",
       "hash_convention": "CRLF_normalized_to_LF"
     },
     {
@@ -310,7 +310,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "2eac70f82805f912198c723e09ac0250515cd48b52e3f6a7acfb498b7fae2fce",
+      "sha256": "280d1348b24e3645402d3f17c01b01a8fb48e202bdf90c8327b069b6c18a76a1",
       "hash_convention": "CRLF_normalized_to_LF"
     },
     {
@@ -605,7 +605,7 @@
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
-      "sha256": "61e541e7dc0c813cba7e864d83fa26ccb66ae553671419426dd4347482db69fb",
+      "sha256": "b12dc1adb159c91e66c391bf58c163d8cd23a88063f1cb8545435ee16756f02c",
       "hash_convention": "CRLF_normalized_to_LF"
     },
     {
@@ -1347,6 +1347,66 @@
       "path": "docs/report/NOV28_ARTIFACT_AND_RELEASE_REVIEW.json",
       "sha256": "8a479bcb4e049a3cc7768852a65c76a30ae90ec6aa4db087dcbdd6b807d7a49f",
       "hash_convention": "CRLF_normalized_to_LF"
+    },
+    {
+      "path": "docs/report/final-nov29/ACCEPTED_REPORTING_SUMMARY.json",
+      "sha256": "d0c2a9702ef9d6f9f62ff1f98423b76b62ab571c7a053e1d43fc6b7c7915a84d",
+      "hash_convention": "CRLF_normalized_to_LF"
+    },
+    {
+      "path": "docs/report/final-nov29/demo_case_a.png",
+      "sha256": "e42b45a72c3fad3c0a1afb3d5e9a436361f1c96198534bedade93b1856198080",
+      "hash_convention": "exact_bytes"
+    },
+    {
+      "path": "docs/report/final-nov29/FINAL_PLOT_COORDINATES.json",
+      "sha256": "33fb74d0f1ae32022c9888aeff8fe94de79ed220ea531b1b8c0e56d6310ee34f",
+      "hash_convention": "CRLF_normalized_to_LF"
+    },
+    {
+      "path": "docs/report/final-nov29/FINAL_RESULTS_FOR_REPORT.txt",
+      "sha256": "0ed3b005f1e05574fc0c633fab44062f9948cb8bebc55c9e0aa9bd3f770c4c2e",
+      "hash_convention": "CRLF_normalized_to_LF"
+    },
+    {
+      "path": "docs/report/final-nov29/final_turnaround_vs_impact.pdf",
+      "sha256": "9e263c59ff705c6259112b57757fe6bc47d489d0509902f1a69776cde270cfc6",
+      "hash_convention": "exact_bytes"
+    },
+    {
+      "path": "docs/report/final-nov29/final-report.pdf",
+      "sha256": "e013564c6a357d9d5574336a0312cf2eb2b1832b6479fd611d2b50cf74a0a013",
+      "hash_convention": "exact_bytes"
+    },
+    {
+      "path": "docs/report/final-nov29/IEEEtran.cls",
+      "sha256": "da751920a317ed318b7b5cd7fa585a6cc7d28502d457856382e9be24b10a3bd7",
+      "hash_convention": "CRLF_normalized_to_LF"
+    },
+    {
+      "path": "docs/report/final-nov29/PER_STRATUM_POLICY_CANDIDATE.csv",
+      "sha256": "760e209483af6b56eab165c72d0cf969f9bffb5789324dc6afd832afd4b23a62",
+      "hash_convention": "CRLF_normalized_to_LF"
+    },
+    {
+      "path": "docs/report/final-nov29/README.md",
+      "sha256": "92ebe9148ec323a3a6590207f52bdc22064cfb935e9025d5d8e3455cc57cc481",
+      "hash_convention": "CRLF_normalized_to_LF"
+    },
+    {
+      "path": "docs/report/final-nov29/rule_study_report.tex",
+      "sha256": "c041df53f45082dbbdefad00bfc9528eded89241980326f7474e4a95cb1ec99c",
+      "hash_convention": "CRLF_normalized_to_LF"
+    },
+    {
+      "path": "docs/report/final-nov29/turnaround_vs_impact.pdf",
+      "sha256": "dd7bbf7019e0402cc83db25f93ddd60ee569578e3c87b6356911bfd96e405e75",
+      "hash_convention": "exact_bytes"
+    },
+    {
+      "path": "docs/report/NOV29_FINAL_ARTIFACT_AUDIT.json",
+      "sha256": "e00e7350be78e71449b3dc7be2bb220e02a17a9cfb1a853122270de845cf4db0",
+      "hash_convention": "CRLF_normalized_to_LF"
     }
   ],
   "self_hash_excluded": true,
@@ -1495,5 +1555,13 @@
     "status": "harness_implemented_fixture_tested_not_actual_system_verification",
     "execution_authorized": false,
     "external_artifact_bindings_authenticated": false
+  },
+  "nov29_final_results": {
+    "status": "FINAL_SYNTHETIC_RESULTS_ACCEPTED_REPORT_REVIEWED_NOT_SUBMITTED",
+    "record": "docs/report/NOV29_FINAL_ARTIFACT_AUDIT.json",
+    "case_count": 120,
+    "pair_count": 360,
+    "policy_reproduction": "NOT_PERFORMED",
+    "scope": "Later reporting status supersedes historical pending-final fields; original Agent/Plain held-out study remains unperformed."
   }
 }

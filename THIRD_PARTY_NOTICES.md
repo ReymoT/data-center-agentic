@@ -95,3 +95,14 @@ version is 0.14.7 there, and retained the original copyright/license text in
 Source: [pinned upstream LICENSE](https://github.com/langchain-ai/langsmith-sdk/blob/15468f97c18467d67ececb90b17107b0875e7a65/LICENSE).
 This resolves the notice-collection gap, not the team's pending license decision
 or a certification of all binary redistribution obligations.
+
+## IEEE report class (November 29, 2026)
+
+The final report source includes the unmodified IEEEtran 1.8b class in
+`docs/report/final-nov29/IEEEtran.cls`, with all embedded copyright,
+contributor and LaTeX Project Public License version 1.3 notices retained.
+It remains under its original terms and is outside the original team-code
+Apache-2.0 grant. The final plots and authored-demo screenshot are team-created
+reporting assets; no private final cases, evaluator weights or raw traces are
+included in the report handoff. Earlier dated pending team-license statements
+are superseded by LICENSE_SCOPE.md and the recorded November 22 adoption.

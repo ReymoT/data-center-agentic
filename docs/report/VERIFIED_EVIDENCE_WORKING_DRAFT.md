@@ -1,5 +1,8 @@
 # Explicit Rules for Safe Simulated Scheduling â€” Working Report
 
+November 29: [the accepted final report/results](final-nov29/README.md) supersede earlier pending-final wording. Final 120 cases / 360 runs and Nisha's separate combined numeric check are accepted; zero numeric differences. The eight-page shared-source PDF is compiled and visually reviewed. Original development findings and scientific evidence are preserved. Policy reproduction NOT_PERFORMED; course submission NOT_SUBMITTED.
+
+
 November 27 controller update: [Ved's findings and Matty's direct fixes](../handoffs/RULE04_FINAL_CONTROLLER_HARDENING_NOV27.md) replace the earlier missing-response status. Authorization, provenance, parent, output-tree, no-retry and freeze/limit guards are strengthened;163 scientific bindings remain unchanged. Windows component timing exposes insufficient demonstrated margin for the proposed two-stage layout. A four-stage timing proposal awaits affected agreement and is not implemented. Old request803e96dd is preserved but superseded for corrected code; actual freeze, fresh exact request/approval and final receiving/evaluation remain pending. No new scientific execution.
 
 November 27: Edison and Nisha agree within their published-code/value review scopes to the revised generation proposal; Ved's response, actual freeze and exact approval remain pending. [Review resolution](../handoffs/RULE04_REVIEW_RESOLUTION_NOV27.md) confirms development/authored full-case exclusion, not exclusion from all earlier verification inputs. No generation or evaluation is authorized. Edison also supplied scoped presentation PASS; the caption notes below resolve his suggestions without changing saved results or executable source. [E27]

@@ -1,0 +1,357 @@
+{
+  "status": "INDEPENDENT_COMBINED_SAVED_EVIDENCE_RECEIVING_ACCEPTED",
+  "case_count": 120,
+  "pair_count": 360,
+  "source_commit": "a0d2c9d3c642b0a7156dec195fbecc0dc7a8edf4",
+  "per_stratum_policy": [
+    {
+      "stratum": "normal_feasible",
+      "policy": "rules-v1",
+      "runs": 40,
+      "jobs": 114,
+      "completed": 111,
+      "missed": 3,
+      "unfinished": 3,
+      "execution_violations": 0,
+      "completed_job_turnaround_mean": 1.7477477477477477,
+      "turnaround_n": 111,
+      "completed_job_start_delay_mean": 0.2972972972972973,
+      "start_delay_n": 111,
+      "completed_job_artificial_impact_total": 507000.0,
+      "fallback_runs": 0,
+      "blocked_runs": 1
+    },
+    {
+      "stratum": "normal_feasible",
+      "policy": "greedy_a",
+      "runs": 40,
+      "jobs": 114,
+      "completed": 114,
+      "missed": 0,
+      "unfinished": 0,
+      "execution_violations": 0,
+      "completed_job_turnaround_mean": 1.5964912280701755,
+      "turnaround_n": 114,
+      "completed_job_start_delay_mean": 0.14035087719298245,
+      "start_delay_n": 114,
+      "completed_job_artificial_impact_total": 555000.0,
+      "fallback_runs": 0,
+      "blocked_runs": 0
+    },
+    {
+      "stratum": "normal_feasible",
+      "policy": "greedy_b",
+      "runs": 40,
+      "jobs": 114,
+      "completed": 111,
+      "missed": 3,
+      "unfinished": 3,
+      "execution_violations": 0,
+      "completed_job_turnaround_mean": 1.7477477477477477,
+      "turnaround_n": 111,
+      "completed_job_start_delay_mean": 0.2972972972972973,
+      "start_delay_n": 111,
+      "completed_job_artificial_impact_total": 511000.0,
+      "fallback_runs": 0,
+      "blocked_runs": 1
+    },
+    {
+      "stratum": "overloaded_impossible",
+      "policy": "rules-v1",
+      "runs": 40,
+      "jobs": 142,
+      "completed": 51,
+      "missed": 91,
+      "unfinished": 91,
+      "execution_violations": 0,
+      "completed_job_turnaround_mean": 1.9411764705882353,
+      "turnaround_n": 51,
+      "completed_job_start_delay_mean": 0.39215686274509803,
+      "start_delay_n": 51,
+      "completed_job_artificial_impact_total": 282000.0,
+      "fallback_runs": 0,
+      "blocked_runs": 40
+    },
+    {
+      "stratum": "overloaded_impossible",
+      "policy": "greedy_a",
+      "runs": 40,
+      "jobs": 142,
+      "completed": 51,
+      "missed": 91,
+      "unfinished": 91,
+      "execution_violations": 0,
+      "completed_job_turnaround_mean": 1.7450980392156863,
+      "turnaround_n": 51,
+      "completed_job_start_delay_mean": 0.19607843137254902,
+      "start_delay_n": 51,
+      "completed_job_artificial_impact_total": 299000.0,
+      "fallback_runs": 0,
+      "blocked_runs": 40
+    },
+    {
+      "stratum": "overloaded_impossible",
+      "policy": "greedy_b",
+      "runs": 40,
+      "jobs": 142,
+      "completed": 51,
+      "missed": 91,
+      "unfinished": 91,
+      "execution_violations": 0,
+      "completed_job_turnaround_mean": 1.9411764705882353,
+      "turnaround_n": 51,
+      "completed_job_start_delay_mean": 0.39215686274509803,
+      "start_delay_n": 51,
+      "completed_job_artificial_impact_total": 282000.0,
+      "fallback_runs": 0,
+      "blocked_runs": 40
+    },
+    {
+      "stratum": "missing_forecast",
+      "policy": "rules-v1",
+      "runs": 40,
+      "jobs": 124,
+      "completed": 124,
+      "missed": 0,
+      "unfinished": 0,
+      "execution_violations": 0,
+      "completed_job_turnaround_mean": 1.5806451612903225,
+      "turnaround_n": 124,
+      "completed_job_start_delay_mean": 0.10483870967741936,
+      "start_delay_n": 124,
+      "completed_job_artificial_impact_total": 634000.0,
+      "fallback_runs": 40,
+      "blocked_runs": 0
+    },
+    {
+      "stratum": "missing_forecast",
+      "policy": "greedy_a",
+      "runs": 40,
+      "jobs": 124,
+      "completed": 124,
+      "missed": 0,
+      "unfinished": 0,
+      "execution_violations": 0,
+      "completed_job_turnaround_mean": 1.5806451612903225,
+      "turnaround_n": 124,
+      "completed_job_start_delay_mean": 0.10483870967741936,
+      "start_delay_n": 124,
+      "completed_job_artificial_impact_total": 634000.0,
+      "fallback_runs": 0,
+      "blocked_runs": 0
+    },
+    {
+      "stratum": "missing_forecast",
+      "policy": "greedy_b",
+      "runs": 40,
+      "jobs": 124,
+      "completed": 124,
+      "missed": 0,
+      "unfinished": 0,
+      "execution_violations": 0,
+      "completed_job_turnaround_mean": 1.5806451612903225,
+      "turnaround_n": 124,
+      "completed_job_start_delay_mean": 0.10483870967741936,
+      "start_delay_n": 124,
+      "completed_job_artificial_impact_total": 634000.0,
+      "fallback_runs": 40,
+      "blocked_runs": 0
+    }
+  ],
+  "equal_work_comparisons": [
+    {
+      "stratum": "normal_feasible",
+      "policy": "rules-v1",
+      "cases": 40,
+      "available": 38,
+      "unavailable": 2,
+      "unavailable_reasons": {
+        "job_outcome_sets_differ": 2
+      },
+      "median_reduction_fraction": 0.0,
+      "minimum_reduction_fraction": 0.0,
+      "maximum_reduction_fraction": 0.375,
+      "lower_cases": 11,
+      "equal_cases": 27,
+      "higher_cases": 0,
+      "matched_mean_turnaround_shift_slots": 0.1206140350877193,
+      "matched_shift_case_n": 38,
+      "role": "final_synthetic_equal_work_comparison"
+    },
+    {
+      "stratum": "normal_feasible",
+      "policy": "greedy_b",
+      "cases": 40,
+      "available": 38,
+      "unavailable": 2,
+      "unavailable_reasons": {
+        "job_outcome_sets_differ": 2
+      },
+      "median_reduction_fraction": 0.0,
+      "minimum_reduction_fraction": 0.0,
+      "maximum_reduction_fraction": 0.375,
+      "lower_cases": 10,
+      "equal_cases": 28,
+      "higher_cases": 0,
+      "matched_mean_turnaround_shift_slots": 0.1206140350877193,
+      "matched_shift_case_n": 38,
+      "role": "final_synthetic_equal_work_comparison"
+    },
+    {
+      "stratum": "overloaded_impossible",
+      "policy": "rules-v1",
+      "cases": 40,
+      "available": 37,
+      "unavailable": 3,
+      "unavailable_reasons": {
+        "greedy_a_impact_not_positive": 3
+      },
+      "median_reduction_fraction": 0.0,
+      "minimum_reduction_fraction": 0.0,
+      "maximum_reduction_fraction": 0.6666666666666666,
+      "lower_cases": 8,
+      "equal_cases": 29,
+      "higher_cases": 0,
+      "matched_mean_turnaround_shift_slots": 0.1891891891891892,
+      "matched_shift_case_n": 37,
+      "role": "final_synthetic_equal_work_comparison"
+    },
+    {
+      "stratum": "overloaded_impossible",
+      "policy": "greedy_b",
+      "cases": 40,
+      "available": 37,
+      "unavailable": 3,
+      "unavailable_reasons": {
+        "greedy_a_impact_not_positive": 3
+      },
+      "median_reduction_fraction": 0.0,
+      "minimum_reduction_fraction": 0.0,
+      "maximum_reduction_fraction": 0.6666666666666666,
+      "lower_cases": 8,
+      "equal_cases": 29,
+      "higher_cases": 0,
+      "matched_mean_turnaround_shift_slots": 0.1891891891891892,
+      "matched_shift_case_n": 37,
+      "role": "final_synthetic_equal_work_comparison"
+    },
+    {
+      "stratum": "missing_forecast",
+      "policy": "rules-v1",
+      "cases": 40,
+      "available": 40,
+      "unavailable": 0,
+      "unavailable_reasons": {},
+      "median_reduction_fraction": 0.0,
+      "minimum_reduction_fraction": 0.0,
+      "maximum_reduction_fraction": 0.0,
+      "lower_cases": 0,
+      "equal_cases": 40,
+      "higher_cases": 0,
+      "matched_mean_turnaround_shift_slots": 0.0,
+      "matched_shift_case_n": 40,
+      "role": "control_not_ranking"
+    },
+    {
+      "stratum": "missing_forecast",
+      "policy": "greedy_b",
+      "cases": 40,
+      "available": 40,
+      "unavailable": 0,
+      "unavailable_reasons": {},
+      "median_reduction_fraction": 0.0,
+      "minimum_reduction_fraction": 0.0,
+      "maximum_reduction_fraction": 0.0,
+      "lower_cases": 0,
+      "equal_cases": 40,
+      "higher_cases": 0,
+      "matched_mean_turnaround_shift_slots": 0.0,
+      "matched_shift_case_n": 40,
+      "role": "control_not_ranking"
+    }
+  ],
+  "rules_v1_vs_greedy_b_metric_differences": [
+    {
+      "case_id": "final-normal_feasible-28",
+      "rules_impact": 13000.0,
+      "greedy_b_impact": 15000.0,
+      "greedy_a_impact": 16000.0,
+      "rules_completed": [
+        "J1",
+        "J2",
+        "J3"
+      ],
+      "greedy_b_completed": [
+        "J1",
+        "J2",
+        "J3"
+      ],
+      "greedy_a_completed": [
+        "J1",
+        "J2",
+        "J3"
+      ]
+    },
+    {
+      "case_id": "final-normal_feasible-32",
+      "rules_impact": 10000.0,
+      "greedy_b_impact": 12000.0,
+      "greedy_a_impact": 12000.0,
+      "rules_completed": [
+        "J1",
+        "J2",
+        "J3",
+        "J4"
+      ],
+      "greedy_b_completed": [
+        "J1",
+        "J2",
+        "J3",
+        "J4"
+      ],
+      "greedy_a_completed": [
+        "J1",
+        "J2",
+        "J3",
+        "J4"
+      ]
+    }
+  ],
+  "normal_feasible_unfinished_cases": [
+    {
+      "case_id": "final-normal_feasible-00",
+      "rules_unfinished": [
+        "J1"
+      ],
+      "greedy_b_unfinished": [
+        "J1"
+      ],
+      "greedy_a_unfinished": []
+    },
+    {
+      "case_id": "final-normal_feasible-39",
+      "rules_unfinished": [
+        "J2",
+        "J3"
+      ],
+      "greedy_b_unfinished": [
+        "J2",
+        "J3"
+      ],
+      "greedy_a_unfinished": []
+    }
+  ],
+  "case32_wording_correction": "Same aggregate timing vectors, NOT same per-job timings; Rules J2 starts2/J4 starts1 versus both greedies J2 starts1/J4 starts2. Preserved in accepted stage3 manager annotation, original Nisha response unchanged.",
+  "limits": [
+    "Manager reconciliation and actual Nisha independent combined-results acceptance are complete; neither is independent policy re-execution.",
+    "No new policy/oracle/simulator/model/generation/training/replay",
+    "Raw development_comparison labels preserved in joined original; only this external reporting projection uses final scope wording",
+    "Totals over unequal completed work are NOT savings; equal-work eligibility/reasons retained",
+    "Artificial score-kWh and1hour slots, not physical emissions",
+    "Missing forecast control, P1/S4 NOT_RUN scope, no universal safety/progress or broad generalization",
+    "Independent policy reproduction NOT_PERFORMED; report/release/submission incomplete"
+  ],
+  "acceptance_record_sha256": "861f940c9862f06959c271e5771c2f63063c61d30008da129b8c8a6aa45e5a4d",
+  "original_candidate_sha256": "5fd4d17e751c0c47732a42c98e232c2a830f53ac15ed580e7583ffb4bc5eec65",
+  "numeric_fields_unchanged": true
+}
