@@ -69,7 +69,7 @@
     {
       "path": "docs/report/final-nov29/IEEEtran.cls",
       "sha256": "da751920a317ed318b7b5cd7fa585a6cc7d28502d457856382e9be24b10a3bd7",
-      "hash_convention": "CRLF_normalized_to_LF"
+      "hash_convention": "exact_bytes"
     },
     {
       "path": "docs/report/final-nov29/PER_STRATUM_POLICY_CANDIDATE.csv",

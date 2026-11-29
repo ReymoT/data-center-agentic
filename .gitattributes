@@ -33,3 +33,7 @@ docs/evidence/rule04-ai-review-nov24/source.txt -text whitespace=cr-at-eol,-blan
 docs/evidence/rule04-review2-ai-nov24/source.txt -text whitespace=cr-at-eol,-blank-at-eof
 docs/evidence/A01_CB85_NISHA_REPORT_2026-11-10.txt -text
 docs/evidence/A01_CB85_NISHA_VERIFIER_2026-11-10.txt -text
+
+# Preserve final report PDFs and the unmodified third-party IEEE class exactly.
+docs/report/final-nov29/*.pdf binary
+docs/report/final-nov29/IEEEtran.cls -text -diff whitespace=-trailing-space,-blank-at-eof

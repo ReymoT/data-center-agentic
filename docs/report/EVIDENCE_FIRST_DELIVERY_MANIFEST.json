@@ -565,7 +565,7 @@
     },
     {
       "path": ".gitattributes",
-      "sha256": "9ed061513c883ca61a94ffc1c62f45e6a42ea2514e345acf5dac00e5683dd794",
+      "sha256": "829e34882ff1b080cdf83bcf607ba30a146c9a12d5d36252f8699de4f8a486e1",
       "hash_convention": "CRLF_normalized_to_LF"
     },
     {
@@ -1381,7 +1381,7 @@
     {
       "path": "docs/report/final-nov29/IEEEtran.cls",
       "sha256": "da751920a317ed318b7b5cd7fa585a6cc7d28502d457856382e9be24b10a3bd7",
-      "hash_convention": "CRLF_normalized_to_LF"
+      "hash_convention": "exact_bytes"
     },
     {
       "path": "docs/report/final-nov29/PER_STRATUM_POLICY_CANDIDATE.csv",
@@ -1405,7 +1405,7 @@
     },
     {
       "path": "docs/report/NOV29_FINAL_ARTIFACT_AUDIT.json",
-      "sha256": "e00e7350be78e71449b3dc7be2bb220e02a17a9cfb1a853122270de845cf4db0",
+      "sha256": "6304d7370b7c914feefd3e91f13ee69f4bf4c71244fe2a26bb3e09816a673ac2",
       "hash_convention": "CRLF_normalized_to_LF"
     }
   ],
