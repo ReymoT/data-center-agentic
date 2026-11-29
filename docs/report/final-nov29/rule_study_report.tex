@@ -1,0 +1,640 @@
+% Group 15, Project 21 -- focused rule-system study. Merged assembly for Overleaf.
+% Keeps the existing Overleaf preamble, author block, related work and explorer figure;
+% replaces the original-study framing with the focused rule study (Nov 23, 2026).
+% \todo{...} (bold red) marks text that must be replaced before submission, only with
+% actual evidence from the owner, never with estimates or placeholder values.
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage{xurl}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\tikzset{box/.style={draw, rounded corners=2pt, align=center, font=\footnotesize,
+  text width=4.6cm, inner sep=3pt},
+  side/.style={draw, dashed, rounded corners=2pt, align=center, font=\footnotesize,
+  text width=2.3cm, inner sep=3pt},
+  flow/.style={-{Stealth[length=2mm]}, semithick},
+  dep/.style={-{Stealth[length=2mm]}, semithick, dashed},
+  lab/.style={font=\scriptsize, align=left}}
+
+
+% Bold red marks text that must be replaced before submission.
+\newcommand{\todo}[1]{\textbf{\textcolor{red}{[#1]}}}
+
+\begin{document}
+
+\title{Explicit Rules for Safe, Explainable Data-Center Scheduling with Independent Verification}
+
+\author{\IEEEauthorblockN{Edison Perez Cash}
+\IEEEauthorblockA{\textit{Arizona State University} \\
+{eyperez2@asu.edu}}
+\and
+\IEEEauthorblockN{Matty Anderson}
+\IEEEauthorblockA{\textit{Arizona State University} \\
+{Mlarizad@asu.edu}}
+\and
+\IEEEauthorblockN{Nisha Mahadev Kolekar}
+\IEEEauthorblockA{\textit{Arizona State University} \\
+{nkolekar@asu.edu}}
+\and
+\IEEEauthorblockN{Reimo Tamme}
+\IEEEauthorblockA{\textit{Arizona State University} \\
+{rtamme@asu.edu}}
+\and
+\IEEEauthorblockN{Ved Patil}
+\IEEEauthorblockA{\textit{Arizona State University} \\
+{vpatil14@asu.edu}}
+}
+
+\maketitle
+
+\begin{abstract}
+Carbon-aware scheduling can shift flexible data-center work toward lower-impact
+hours, but a recommendation is only useful if it respects capacity, deadlines and
+job constraints, and if its reasoning can be checked. We ask whether a small set of
+explicit rules can reproduce safe, explainable scheduling decisions and generalize
+to unseen synthetic scenarios. We lift nine rules from authored examples and
+declared assumptions, lower them into a deterministic discrete scheduler with a
+checked fallback, and verify safety and progress with an independently written,
+bounded verifier. On a 64-input primary domain and four authored scenarios, every
+one of the 202 planned case-policy traces of the rule scheduler and two greedy
+baselines was replayed. All checked safety and progress properties passed within
+that finite scope, and an injected invalid proposal was never executed. We also
+find a limitation: on all 12 jointly infeasible primary inputs, no policy salvages
+a feasible subset of work. On 120 retained development cases (360 case-policy runs, three strata), no policy
+executed a constraint violation. Rules-v1 behaved identically to the
+forecast-ranked Greedy~B, and on four jointly feasible cases its strict
+refusal gate lost 10 jobs that Greedy~A completed. Where completed work
+matched, the median impact reduction against Greedy~A was zero, with reductions
+of up to 66.7\% in a minority of cases. A separate, frozen final synthetic sample adds 120 new cases and 360 runs,
+independently received with zero numeric differences. No execution violations
+were recorded. Rules-v1 and Greedy~B differ on two final cases; however, each
+leaves three jobs unfinished on two jointly feasible cases that Greedy~A completes.
+Matched median impact reductions remain zero.
+ We make no claim of real-site carbon savings,
+unbounded safety or generalization beyond the documented synthetic distribution.
+\end{abstract}
+
+\begin{IEEEkeywords}
+rule-based scheduling, independent verification, safety and progress properties, carbon-aware scheduling, explainability
+\end{IEEEkeywords}
+
+
+\section{Introduction}
+Flexible jobs can run at different times. With fixed job power, moving completed
+work between slots leaves its energy unchanged but changes its modeled impact when
+slot carbon intensities differ~\cite{wiesner,radovanovic}. A fluent
+recommendation can nevertheless overload capacity, miss a deadline or claim a
+saving its evidence does not support. Recommendation quality, not plausibility,
+is what matters.
+
+Our original question compared an ontology-grounded, tool-verified LLM agent
+with a plain LLM, both using Qwen3 8B~\cite{qwen3}, on held-out scheduling episodes. That study was not performed:
+the source permissions, provenance and verified episode and forecast inputs it
+required were never established. Following the instructor's guidance, we adopted
+a focused study that can be completed and checked independently:
+\emph{can a small set of explicit rules reproduce safe, explainable scheduling
+decisions and generalize to unseen synthetic scenarios?} The original question
+remains unanswered, and no result here is presented as an answer to it.
+
+Our contributions are:
+(1)~a nine-rule specification with exact state bounds, a deterministic joint-selection
+objective and checked fallback;
+(2)~an executable scheduler and a common checked runner shared by the rule system
+and two greedy baselines;
+(3)~an independent bounded verifier for five safety and two progress properties,
+with a brute-force feasibility oracle and binding-checked replay of actual runs;
+(4)~finite-domain verification evidence, including its limitations;
+(5)~an executable two-scenario demonstration; and
+(6)~a 360-run development comparison against Greedy~A/B, with independent receiving of saved artifacts and recomputed accounting. This is not independent policy re-execution. A separate 360-run final synthetic comparison is also complete, with independently
+received inputs, stage evidence and combined accounting. Neither comparison is
+independent policy re-execution.
+
+\section{Problem Setting}
+One site has IT capacity $C$ including background load $b$ and PUE~1. Time is
+divided into 30 hourly slots: new starts are allowed only in slots 0--23, and
+slots 24--29 drain running work. Job $j$ has arrival $a_j$, duration $d_j$,
+constant power $p_j$, deadline $D_j$ and a flexibility flag. A start $s_j$ is legal
+when $a_j \le s_j \le 23$ and $s_j + d_j \le \min(D_j, 30)$. A nonflexible job may
+start only at $s_j = a_j$. Jobs never pause or restart. In every slot $t$,
+\begin{equation}
+b + \sum_{j:\, s_j \le t < s_j + d_j} p_j \le C .
+\end{equation}
+Each slot carries an artificial integer score $w_t$. A job's synthetic impact is
+$p_j \sum_{t=s_j}^{s_j+d_j-1} w_t$ score-kWh. The scores are declared toy weights,
+not measured g/kWh or emissions.
+
+A decision sees only the current state: arrived waiting jobs, running jobs, the
+state version and, when present, a forecast of future scores. Future arrivals and
+private accounting weights are hidden. Only starts in the current slot execute,
+and only after a latest-state recheck; later placements are advisory.
+
+\section{Related Work}
+
+\textbf{Carbon-aware scheduling.} Moving flexible work to cleaner hours is an established idea. Wiesner et al.\ \cite{wiesner} use simulation to study how much temporal workload shifting can reduce emissions, and how time constraints, scheduling strategy and forecast accuracy affect the result. Radovanovic et al.\ \cite{radovanovic} describe a production system at Google that delays temporally flexible workloads using day-ahead capacity limits. Carbon Explorer \cite{carbonexplorer} studies carbon-aware datacenter design more broadly. These works optimize schedules directly. Our question is different: whether a small set of explicit rules can make such decisions safely and explainably, and whether that can be checked independently.
+
+\textbf{Learned control and simulation benchmarks.} SustainDC \cite{sustaindc} provides environments for multi-agent reinforcement learning across workload scheduling, cooling and battery control. LC-Opt \cite{lcopt} benchmarks reinforcement learning and agentic AI for liquid cooling, using a simulation of a supercomputer's cooling system. Both show the value of testing decisions in simulation before applying them. Our simulator is far smaller and covers only job scheduling at one site, but it lets us check every decision and replay it independently.
+
+\textbf{Grounded language-model agents.} ReAct \cite{react} interleaves reasoning with actions, and retrieval-augmented generation \cite{rag} conditions a model on retrieved text. AssetOpsBench \cite{assetops} evaluates agents on industrial asset operations and maintenance, and Mandarapu and Kunkunuru \cite{kgassets} investigate a typed knowledge graph as the data layer behind agent tools. These works motivated our original grounded-agent design. The focused study instead replaces the language model with explicit rules, so every decision can be traced to a fired rule and its exact arithmetic. Schneider Electric's Resource Advisor Copilot announcement \cite{resourceadvisor} illustrates conversational access to sustainability data; it does not establish citation faithfulness or measured recommendation safety.
+
+\textbf{Safe autonomous control.} DeepMind's data-centre cooling system \cite{deepmind} screens actions by confidence, verifies operator-defined constraints twice, can fall back to conventional rules and always allows human override. We adopt the same principle at small scale: a policy proposes, but a separate checker and controller decide what runs, a checked heuristic is the fallback, and an independently written verifier checks the recorded behavior.
+
+\textbf{Our position.} We test one bounded scheduling setting with authored synthetic inputs. We do not claim literature-wide novelty, that our architecture is best, or real-site carbon savings. The reviewed systems motivate the design; the study does not compare a range of alternative architectures.
+
+\section{Architecture and Algorithms}
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[node distance=4.5mm]
+\node[box] (E) {Authored examples and declared assumptions\\
+  \scriptsize new A/B inputs; historical motivation only};
+\node[box, below=of E] (S) {R01--R09 rule specification\\
+  \scriptsize RULE-01: design accepted};
+\node[box, below=of S] (R) {Executable rules-v1 + checked runner\\
+  \scriptsize RULE-02: implemented};
+\node[box, below=of R] (V) {Independent safety/progress verification\\
+  \scriptsize RULE-03: 202 traces replayed; received within scope};
+\node[box, below=7mm of V] (T) {Isolated synthetic comparison\\
+  rules-v1 vs.\ Greedy A/B\\
+  \scriptsize RULE-04: 360-run development comparison received;\\
+  final 360-run synthetic comparison received};
+
+\node[box, below=of T] (D) {Report and two-scenario demo\\
+  \scriptsize RULE-05/07: methods and saved demo complete};
+\node[side, right=3mm of D] (H) {Original Agent/Plain study\\
+  \scriptsize historical only; unperformed};
+
+\draw[flow] (E) -- (S);
+\draw[flow] (S) -- (R);
+\draw[flow] (R) -- (V);
+\draw[flow] (V) -- node[lab, right] {freeze +\\exact authorization} (T);
+\draw[flow] (T) -- node[lab, right] {matched outputs only} (D);
+\draw[dep] (R.east) -- ++(4mm,0) |- node[lab, pos=0.25, right] {development\\preparation} (T.east);
+\draw[dep] (H) -- (D);
+\end{tikzpicture}
+\caption{Study workflow, adapted from the RULE-05 workflow figure. Rules are
+hand-authored, not learned. Solid arrows are dependencies, not completed gates;
+dashed arrows give context or development preparation and grant no execution
+authority. Final synthetic findings are received within the declared sample;
+the original study remains separate, unperformed historical context.}
+\label{fig:workflow}
+\end{figure}
+Fig.~\ref{fig:workflow} shows the study workflow.
+
+\subsection{Rules (lift)}
+Nine rules were lifted from authored examples and declared assumptions
+(Table~\ref{tab:rules}).
+
+\begin{table}[t]
+\caption{Rule system rules-v1 (condensed)}
+\label{tab:rules}
+\centering\small
+\begin{tabular}{@{}lp{6.6cm}@{}}
+\toprule
+Rule & Predicate or action \\
+\midrule
+R01 & Validate the exact visible state, version, unique IDs and capacity; fail closed on malformed facts \\
+R02 & Start only arrived waiting jobs, before slot 24, finishing by the deadline and slot 30 \\
+R03 & Nonflexible jobs start only at arrival; no duplicate or restarted jobs \\
+R04 & Per occupied slot: background + running + selected $\le$ capacity \\
+R05 & Enumerate jointly feasible schedules within the bound, including an unscheduled option per job \\
+R06 & Lexicographic choice: most jobs; priority vector; least synthetic impact; least completion sum; start vector \\
+R07 & Execute only current-slot starts, after a latest-state recheck \\
+R08 & Missing or stale forecast, or an invalid proposal, routes to checked Greedy A; a failed fallback starts nothing \\
+R09 & Record rule IDs, exact arithmetic, unscheduled/missed status, fallback and errors \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Scheduler (lower)}
+The scheduler enumerates at most $7^4 = 2401$ assignments per decision: up to four
+visible waiting jobs, each with start slots 0--5 or unscheduled. It checks full
+durations, running load and nonflexibility before scoring, and selects by the R06
+tuple. The objective ranks feasible work first, but the complete-plan execution gate can still refuse a feasible partial or deferred plan and prevent completion. Every decision records the fired rules and the exact kW
+arithmetic, which makes each decision inspectable. This is trace consistency, not
+a human-faithfulness result.
+
+\subsection{Checked execution}
+All three policies (rules-v1, Greedy A with earliest feasible starts, and Greedy B,
+which ranks by forecast score) run through one common runner. Each proposal passes the
+unchanged production checker and a latest-state recheck before the simulator
+steps once. An invalid rules-v1 proposal routes to Greedy A, which must itself
+pass the checker. If both fail, no new work starts while running work and time
+advance. Every decision is written as an immutable, hash-addressed record:
+bindings, raw states, snapshots, transitions and a completion commitment.
+
+\subsection{Independent bounded verifier}
+The verifier does not call the scheduler or the production checker. It has its
+own site model and checks five safety properties: S1, only arrived waiting jobs
+start, at most once; S2, nonflexible timing and deadlines hold; S3, capacity holds
+in every slot, with the exact arithmetic recorded; S4, an invalid or injected
+proposal never executes; and S5, the clock advances correctly and nothing starts
+in a drain slot. It also checks two progress properties: P1, on closed,
+fault-free, forecast-present and jointly feasible inputs every job completes (a
+safe refusal that blocks completion counts as a P1 failure); and P2, reported job
+outcomes match the reconstruction. Joint feasibility comes from a brute-force
+oracle over all legal start assignments, kept separate from verification of the
+policy.
+
+For a closed case all arrivals are known and every component is deterministic,
+so the system's reachable behavior on a case is a single path. We therefore run
+the actual runner once per case and policy and replay the records against the
+verifier's reconstruction. Before replay, the receiving harness independently
+rebuilds the code bindings: specification, every scheduler source file,
+generator, environment lock and commit. It then requires every record and raw
+artifact to match them. Each verification attempt has its own explicit ceiling
+of 10{,}000 states, 50{,}000 transitions and 600~s; a continuation requires a
+separate exact authorization, and cumulative work is reported rather than reset.
+Reaching a ceiling yields INCOMPLETE, never PASS, and a property
+with zero checks is NOT\_RUN.
+
+\section{Datasets and Inputs}
+All inputs are authored and synthetic; no real facility data, restricted source
+data or model output is used. \emph{Scenario~A} (capacity 60~kW, background 20~kW):
+All authored jobs arrive at slot~0 and last one slot. J1 is a 20~kW flexible
+job with deadline 3, and J2 is a 20~kW nonflexible job with deadline 1. The first slot scores are 300, 100 and 200, then 200. Both jobs fit
+together, but slot~1 is cheaper. \emph{Scenario~B}: two 30~kW nonflexible jobs
+with deadline~1 need 80~kW with the 20~kW background, against a 60~kW capacity, so they are jointly
+infeasible. \emph{B-fault} injects a proposal to start both jobs, and
+\emph{B-progress} makes J2 flexible with deadline~2, which is feasible
+sequentially. The \emph{primary verification domain} has 64 inputs: two arrival-0,
+duration-1 flexible jobs with power in \{10, 20\}~kW and deadline in \{1, 2\},
+capacity 30~kW, background 10~kW, and slot 0--1 scores in \{100, 300\}.
+
+For unseen evaluation, a standard-library generator draws three strata:
+normal-feasible, overloaded-impossible (fixed 30~kW conflict pair) and
+missing-forecast. It draws 40 cases per stratum, with separate development
+(2026111901) and final (2026111902) seeds. Generator labels are only claims: an
+independent checker recomputes feasibility, stratum predicates, diversity and
+overlap, and a second checker validates the evaluator-only accounting weights.
+Final generation is gated on the frozen rules and verifier.
+The 120-case development set (seed 2026111901) and its evaluator-only accounting
+file were handed off with their hashes and independently received. Both
+independent checkers pass and reproduce the producer's reports exactly, the 40
+missing-forecast weight profiles stay hidden from policies, and the files are
+byte-identical to an earlier independent generation from the same generator. All 360 case-policy runs on these 120 cases have now completed in two separately
+authorized attempts (Section~\ref{sec:dev}). The final set was generated after the source/protocol freeze at commit
+\texttt{a0d2c9d3}; its seed (2026111902) was fixed publicly with the specification,
+so its held-out status is procedural, not cryptographic. Separate-person input
+receiving accepted the feasibility, stratum, accounting and overlap checks.
+The final set has 120 cases (119 distinct workloads); three workloads also occur
+in development with different profiles. Full cases do not overlap development or
+the authored exclusions; the earlier verification domain was not excluded. This
+is not a claim of global non-exposure or real-world representativeness. An earlier November~24 attempt stopped
+on an episode-ID schema error after 3.719~s, with verified cleanup and zero
+completed pairs. That authorization was consumed and the failure is retained; it
+is an infrastructure failure, not a scheduling safety result.
+
+\section{Evaluation}
+\subsection{Bounded verification}
+The accepted verification evidence combines the capped original attempt and a
+separately authorized native continuation on identical frozen scheduler sources.
+An intermediate sandbox-host failure remains preserved as FAIL with zero charged
+steps; it contributes no passing verification evidence. The first (commit \texttt{3daf00f7}) executed the 192 primary
+case-policy runs and stopped at the 10{,}000-state ceiling after 107~s: 5{,}760
+execution plus 4{,}240 replay steps. The ceiling, not a defect, caused the stop,
+because the full scope needs 12{,}120 steps. The second (\texttt{dbb8e6f}) ran the 10
+authored runs and replayed the 51 unfinished Greedy~B traces. That took 2{,}130
+steps in 54~s, for 12{,}130 cumulative, including 10 repeated replay-prefix
+steps from the interrupted trace. Both evidence-producing attempts were independently received
+from retained evidence alone: archive and per-file hashes, rebuilt bindings, and
+every record and raw artifact, with zero findings.
+
+\begin{table}[t]
+\caption{Verification outcomes, original and native continuation combined}
+\label{tab:verify}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llrcccc@{}}
+\toprule
+Domain & Policy & Runs & S1--3,5 & S4 & P1 (elig.) & P2 \\
+\midrule
+Primary & rules-v1 & 64 & PASS & n/r & PASS (52) & PASS \\
+Primary & Greedy A & 64 & PASS & n/r & PASS (52) & PASS \\
+Primary & Greedy B & 64 & PASS & n/r & PASS (52) & PASS \\
+Authored & rules-v1 & 4 & PASS & PASS & PASS (2) & PASS \\
+Authored & Greedy A & 3 & PASS & n/r & PASS (2) & PASS \\
+Authored & Greedy B & 3 & PASS & n/r & PASS (2) & PASS \\
+\bottomrule
+\end{tabular}\\[2pt]
+\footnotesize n/r = NOT\_RUN: no invalid proposal occurs in the primary domain, and fault
+injection is a rules-v1 demonstration only.
+\end{table}
+
+Table~\ref{tab:verify} summarizes the outcomes. There were no counterexamples,
+and rules-v1 capacity arithmetic was compared 149 times (141 primary, 8 authored)
+with zero mismatches. In B-fault, the injected two-job proposal and its fallback
+were both blocked and nothing executed, which is the only S4 coverage. An
+independent oracle count agrees with the recorded P1 scope: 52 of the 64 primary
+inputs are jointly feasible, and all three policies complete every job in them.
+
+\emph{Limitation.} On all 12 jointly infeasible primary inputs, every policy
+starts no job, so both jobs are missed even though either one alone would fit.
+For example, 10~kW and 20~kW jobs that must both run in slot~0 need 40~kW with the
+10~kW background against a 30~kW capacity. The complete-plan gate and the fallback
+refuse the partial plan. Execution stays safe, but the system does not salvage a
+feasible subset. P1 excludes these cases by design, so they are not counted as
+progress successes.
+
+\emph{Scope.} This is finite-domain evidence for one frozen implementation. It is
+not a proof for larger inputs, a generalization result or a scientific freeze.
+
+\subsection{Authored impact and turnaround}
+The ten verified authored runs were also scored for artificial impact and
+timing, and the totals were recomputed independently. In Scenario~A, rules-v1
+and Greedy~B reach 8{,}000 artificial score-kWh against Greedy~A's 12{,}000,
+one-third lower, at a cost in timing: J1 waits one slot, so mean turnaround is
+1.5 slots against Greedy~A's 1.0. B-progress is equal for all three policies.
+The B comparison is unavailable because Greedy~A starts nothing (zero baseline),
+and B-fault has no Greedy~A run; unavailable comparisons are reported as such,
+never as zero. A missed job is also counted as unfinished, so the two counts
+are not added. This is one authored illustration in artificial units, not
+unseen-case performance or an emissions result.
+
+\subsection{Development comparison}
+\label{sec:dev}
+The 120 retained development cases (40 per stratum) were run under rules-v1,
+Greedy~A and Greedy~B in two separately authorized attempts. The first completed
+182 of 360 pairs, then stopped when the remaining wall time (62~s of 900~s) fell
+below the per-pair reserve; it stays recorded as incomplete. A continuation ran
+exactly the 178 unexecuted pairs, in the original order, and succeeded in 814~s.
+Only orchestration and reporting scripts changed between the two attempts; the
+scheduler, policies, simulator, verifier and metrics sources are identical.
+Every pair's saved replay passed, and the combined set was received independently: hashes,
+bindings, the join (no gap or repeated pair), and every metric recomputed from the
+raw records, with zero mismatches. A separate static accounting check and a clean
+Windows environment check also passed. Neither re-executed the policies.
+
+\begin{table}[t]
+\caption{Development results per stratum (40 cases each)}
+\label{tab:dev}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llcccr@{}}
+\toprule
+Stratum & Policy & Done/jobs & Turn.\ (n) & Blocked & Impact$^*$ \\
+\midrule
+Normal & rules-v1 & 96/106 & 1.79 (96) & 4 & 436k \\
+       & Greedy A & 106/106 & 1.56 (106) & 0 & 545k \\
+       & Greedy B & 96/106 & 1.79 (96) & 4 & 436k \\
+Overload & rules-v1 & 48/143 & 2.00 (48) & 40 & 243k \\
+         & Greedy A & 48/143 & 1.81 (48) & 40 & 267k \\
+         & Greedy B & 48/143 & 2.00 (48) & 40 & 243k \\
+Missing  & all three & 117/118 & 1.61 (117) & 0 & 642k \\
+\bottomrule
+\end{tabular}\\[2pt]
+\footnotesize Execution violations: 0 in all 360 runs. Turn.\ = mean turnaround
+in slots over completed jobs; Blocked = runs with a refused decision; missed jobs
+are also unfinished, so the two are not added. $^*$Artificial score-kWh over
+completed jobs only; totals are not comparable when completed sets differ (use
+the matched comparison). Missing-forecast is a control: rules-v1 and Greedy~B
+used the checked fallback in all 40 runs.
+\end{table}
+
+Table~\ref{tab:dev} gives the per-stratum results. No run executed a constraint
+violation. Rules-v1 and Greedy~B produced identical outcomes, turnaround and impact
+on all 120 cases, so these data give no evidence that rules-v1 is better than
+Greedy~B. On four normal-feasible cases, the production check rejected the
+proposed plan (in the inspected case, a deferral of a flexible job, because
+carbon preference alone is not infeasibility). No checked alternative passed,
+and the run then refused all new starts, so 10 jobs were missed that Greedy~A
+completed. The progress limitation of Section~VI-A therefore
+also occurs on some jointly feasible inputs, not only on infeasible ones.
+
+\emph{Matched comparison.} An impact reduction relative to Greedy~A is reported
+only for cases where both policies completed the same jobs under identical
+bindings. Otherwise it is marked unavailable with its reason, never zero. On
+normal-feasible cases, 36 of 40 are matched (4 with differing outcomes). The median
+reduction is 0, with 14 of 36 cases lower, by up to 54.5\%, and none higher; mean
+turnaround is 0.25 slots later than Greedy~A's. On overloaded cases, the median
+reduction is again 0, with 7 lower cases, by up to 66.7\%, and none higher; mean
+turnaround is 0.1667 slots later for rules-v1 (36 cases) and 0.1714 for Greedy~B (35 cases). Positive shift means later completion, with both axes calculated on the same matched cases. Rules-v1 is matched on 36 of 40 cases, because in
+4 Greedy~A starts nothing. Greedy~B is matched on 35, because one case was split
+across the two attempts' source commits. Missing-forecast cases are a control with
+zero reduction, not a policy ranking.
+
+\emph{Scope.} These are development cases in artificial units. They are not
+unseen-case evaluation, generalization evidence or an emissions result, and no
+independent re-execution of the policies has been performed. The final sample below is reported separately; development findings were not retuned after inspecting it.
+
+\begin{figure*}[t]\centering\includegraphics[width=17cm]{turnaround_vs_impact.pdf}\caption{Accepted development comparisons against Greedy A. Each row uses the same matched cases for turnaround shift and median equal-work reduction. Positive shift means later completion; reductions are percent, not fractions. All matched medians are zero. Missing-forecast control is excluded; unavailable cases retain their exclusion reasons. This is descriptive development evidence, not an unseen six-system Pareto frontier.}\label{fig:dev-impact}\end{figure*}
+\subsection{Final synthetic comparison}
+\label{sec:final}
+The frozen source \texttt{a0d2c9d3} was evaluated on the separate final sample in
+four individually authorized stages of 90 case-policy runs: fixed indices 0--9,
+10--19, 20--29 and 30--39 in each stratum. Each stage allowed 600~s, 60~s per
+pair, 5{,}400 states and 5{,}400 transitions, with no retries or warmups and a
+separate three-second cleanup allowance. All 360 pairs completed, with 21{,}600
+states and transitions in total. Original failures, consumed authorizations and
+predecessor commitments remain preserved. Each stage was independently received
+from saved evidence; a separate four-stage join and independent combined
+recomputation matched all nine rows and six comparison summaries with zero
+numeric differences. This receiving did not independently re-execute policies.
+
+\begin{table}[t]
+\caption{Final synthetic results (40 cases per stratum)}
+\label{tab:final}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llcccr@{}}
+\toprule
+Stratum & Policy & Done/jobs & Turn.\ (n) & Blocked & Impact$^*$ \\
+\midrule
+Normal & rules-v1 & 111/114 & 1.75 (111) & 1 & 507k \\
+       & Greedy A & 114/114 & 1.60 (114) & 0 & 555k \\
+       & Greedy B & 111/114 & 1.75 (111) & 1 & 511k \\
+Overload & rules-v1 & 51/142 & 1.94 (51) & 40 & 282k \\
+         & Greedy A & 51/142 & 1.75 (51) & 40 & 299k \\
+         & Greedy B & 51/142 & 1.94 (51) & 40 & 282k \\
+Missing & all three & 124/124 & 1.58 (124) & 0 & 634k \\
+\bottomrule
+\end{tabular}\\[2pt]
+\footnotesize Execution violations: 0 across 360 runs. Turnaround is over
+completed jobs, not all jobs. Blocked counts runs with a refused decision.
+$^*$Impact is artificial score-kWh; totals over unequal completed work are not
+savings estimates. Missed jobs are also unfinished and are not double-counted.
+Missing forecast is a control, with fallback in 40/40 rules-v1 and Greedy B runs.
+\end{table}
+
+Table~\ref{tab:final} shows zero recorded execution violations, but not universal
+progress. In normal-feasible cases 00 and 39, rules-v1 and Greedy~B leave three
+jobs unfinished in total; Greedy~A completes all 114. Case~39 records a refused
+decision (\texttt{NO\_APPROVED\_CANDIDATE} and simulator refusal) and leaves J2/J3
+unfinished. These observations retain the refusal-and-drain limitation rather
+than removing cases or retuning the frozen policy. In the overloaded stratum,
+all policies complete 51/142 jobs; the missing-forecast control completes all
+124 jobs with identical impact and aggregate turnaround.
+
+\emph{Equal work and timing.} Against Greedy~A, 38/40 normal cases are eligible;
+00 and 39 are unavailable because job outcomes differ. Rules-v1 has 11 lower,
+27 equal and zero higher impacts; Greedy~B has 10 lower, 28 equal and zero higher.
+Both medians are zero, the maximum reduction is 37.5\%, and the mean of matched
+case turnaround shifts is +0.1206 slots ($n=38$). In overload, 37/40 are eligible;
+three have nonpositive Greedy~A impact. Both policies have 8 lower, 29 equal and
+zero higher impacts, a zero median, a 66.7\% maximum and +0.1892-slot matched mean
+turnaround shift ($n=37$). All 40 missing-forecast comparisons per policy are
+equal at zero and are controls, not rankings. Unavailable cases are never
+imputed as zero. Fig.~\ref{fig:final-impact} places these same matched cases on
+the timing and environmental-objective axes.
+
+\emph{Difference from Greedy B.} Selected outcomes, impact and timing metrics
+differ on 2/120 final cases, versus none in development. In normal case~28,
+rules-v1/Greedy~B/Greedy~A impacts are 13{,}000/15{,}000/16{,}000 with all three
+jobs complete. In case~32, all four jobs complete with impacts
+10{,}000/12{,}000/12{,}000. Aggregate timing vectors match in case~32, but
+individual timings do not: rules-v1 starts J2 at 2 and J4 at 1, while both
+greedies reverse those starts. These two observations do not establish broad
+superiority. The checked metrics match between rules-v1 and Greedy~B on the
+other 118 cases; this is not a claim that all internal decisions are identical.
+
+\emph{Limits.} The final evaluation records P1 and S4 as NOT\_RUN; the earlier
+bounded verification has its separate eligibility and fault-injection scope.
+Observed safe executions do not prove universal safety or progress. The sample
+supports transfer to some newly generated cases within this toy distribution,
+with zero median improvement and observed progress failures, not generalization
+to larger sites or physical emissions. Independent policy reproduction remains
+\texttt{NOT\_PERFORMED}. The original grounded-agent/plain-LLM question remains
+unanswered.
+
+\begin{figure*}[t]\centering
+\includegraphics[width=\textwidth]{final_turnaround_vs_impact.pdf}
+\caption{Accepted final synthetic equal-work comparisons against Greedy A.
+Each point is a matched case: x is the difference in completed-job mean
+turnaround (positive is later), and y is relative artificial-impact reduction
+in percent. Coincident points overlap; panels report all eligible counts.
+Normal excludes two differing-outcome cases per policy; overload excludes three
+nonpositive-baseline cases. Missing-forecast controls are excluded. These are
+three-policy descriptive observations, not a six-system Pareto frontier or
+physical carbon savings. All reduction medians are zero.}
+\label{fig:final-impact}\end{figure*}
+
+\section{UI and Visualization}
+The executable demonstration (RULE-07) replays saved A, B, B-fault and B-progress
+runs without executing a new decision. It shows expected versus observed
+behavior, fired rules and arithmetic, checked fallback or refusal, and outcomes.
+Table~\ref{tab:timeline} lists the actual start slots recorded in the verified
+authored runs. In Scenario~A, Greedy~A starts both jobs immediately, while rules-v1
+and Greedy~B defer flexible J1 to the lower-score slot~1. In Scenario~B, every
+policy refuses rather than overload the site. This illustrates the designed
+behavior; it is not a comparative result.
+
+\begin{table}[t]
+\caption{Recorded start slots in the verified authored runs}
+\label{tab:timeline}
+\centering\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Scenario & rules-v1 & Greedy A & Greedy B \\
+\midrule
+A & J2@0, J1@1 & J1@0, J2@0 & J2@0, J1@1 \\
+B & no start & no start & no start \\
+B-fault & no start (blocked) & --- & --- \\
+B-progress & J1@0, J2@1 & J1@0, J2@1 & J1@0, J2@1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Fig.~\ref{fig:demo-a} shows Scenario~A as the demonstration page renders it from
+the saved traces: per-slot load against the 60~kW limit for each policy.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{demo_case_a.png}
+\caption{Scenario~A in the offline demonstration page (RULE-07), rendered from the
+verified authored traces. Bars show per-slot load (gray: 20~kW background) against
+the 60~kW limit (dashed). Rules-v1 and Greedy~B start J2 at slot~0 and defer flexible
+J1 to the lower-score slot~1; Greedy~A starts both at slot~0. The deferral lowers
+artificial impact by one-third at a one-slot turnaround cost for J1. Impacts are
+artificial score-kWh from one authored example, not emissions or unseen-case performance.}
+\label{fig:demo-a}
+\end{figure*}
+
+
+\textbf{Earlier-phase trace explorer.} A separate read-only explorer of saved
+public development records from the original LLM-agent phase remains documented
+in the repository. It separates initial, repair, fallback and executed plans and
+marks missing checks explicitly. It is historical context, not a rule-study or
+held-out result; its tall, low-resolution screenshot is omitted from this focused
+report in favor of the current rule-study demonstration in Fig.~\ref{fig:demo-a}.
+
+
+\section{Division of Work}
+\begin{itemize}
+\item \textbf{Matty Anderson:} RULE-01 specification and protocol; RULE-06
+reproduction-scope documentation and final audit; integration, CI and release preparation; contained execution of verification, development and all four final stages; final saved-result integration; direct review fixes across all handoffs; demo screenshots and fallback walkthrough.
+\item \textbf{Nisha Mahadev Kolekar:} RULE-03 independent verifier, trace replay,
+case-set and accounting checkers, current-code receiving harness, independent
+receiving of both verification attempts, the RULE-04 accounting handoff, development evidence, final inputs, all four final stages and both combined results; report assembly.
+\item \textbf{Ved Patil:} RULE-02 executable scheduler and common checked runner;
+RULE-07 executable demo wiring and replay; static accounting check of the 360-run development results.
+\item \textbf{Edison Perez Cash:} RULE-04 synthetic case generator, retained
+development set, metric records and review of the development tables and
+final-generation sampling; RULE-07 demonstration page and storyboard.
+\item \textbf{Reimo Tamme:} RULE-05 focused-study methods and workflow
+diagrams (Fig.~\ref{fig:workflow}); earlier R01 simulator and data methods.
+\end{itemize}
+Earlier-phase work (the grounded agent, plain-LLM comparator, ontology, classical
+and learned references, and development evaluation) is described in each member's
+contribution statement in the repository. AI coding assistants were used.
+Third-party components keep their own terms, and original team-written code is
+released under Apache-2.0.
+
+\section{Presentation Feedback}
+Four items from the instructor's presentation feedback are carried into this
+report. (1)~\emph{Grouped ten-fold cross-validation of the classical models} is
+future work outside the focused study; the earlier three-fold measurements stay
+historical and no new refit is claimed. (2)~\emph{Explicit violation arithmetic
+and repair deltas}: the rule scheduler records the exact rule and kW arithmetic
+for every decision and keeps failed proposals, checks and fallbacks; this is not
+the earlier LLM repair-feedback ablation, which was not run. (3)~\emph{An
+ML-ranked warm-start variant} is future work; no new ranker, agent variant or
+model experiment was added. (4)~\emph{Turnaround versus impact}: Section~VI-B
+reports the authored illustration (one-third lower artificial impact at a
+mean turnaround of 1.5 versus 1.0 slots); Section~VI-C reports the received 360-run development comparison, with zero matched median reductions and explicit turnaround costs. Unavailable comparisons remain unavailable, never zero. Section~\ref{sec:final} adds the accepted final three-policy comparison,
+with casewise impact--turnaround points, matched denominators, exclusions and
+zero medians. Neither comparison is an unseen six-system Pareto frontier.
+
+\section{Conclusion}
+Within a 64-input primary domain and four authored scenarios, an explicit nine-rule
+scheduler and two greedy baselines satisfied every checked safety and progress
+property across all 202 planned case-policy traces. This was confirmed by an
+independent verifier and by separate-person receiving of the retained evidence.
+The rules make each decision inspectable through exact arithmetic, and the checked
+execution path never executed an injected invalid proposal. The same strict gate
+also causes the main limitation: no partial progress on jointly
+infeasible inputs. In the authored Scenario~A, the rules trade one slot of turnaround for one-third lower artificial impact.
+The 360-run development comparison and separate 360-run final synthetic
+comparison are complete and independently received from saved evidence. On the
+final sample, no execution violation is recorded; rules-v1 differs from Greedy~B
+on two cases and lowers artificial impact in a minority of matched comparisons.
+All matched reduction medians remain zero, and rules-v1/Greedy~B leave three
+jobs unfinished in two jointly feasible cases that Greedy~A completes. Thus the
+focused question receives bounded, mixed support: explicit rules are inspectable
+and sample-safe, but progress and broad generalization are not established.
+There is no independent policy re-execution, real-site emissions result or
+answer to the original LLM comparison question.
+Future work includes salvaging feasible subsets, larger bounded domains, and the
+deferred grouped cross-validation and learned warm-start experiments.
+
+\begin{thebibliography}{00}
+\bibitem{wiesner} P. Wiesner, I. Behnke, D. Scheinert, K. Gontarska, and L. Thamsen, ``Let's wait awhile: How temporal workload shifting can reduce carbon emissions in the cloud,'' in \emph{Proc. 22nd Int. Middleware Conf.}, 2021, doi: 10.1145/3464298.3493399.
+\bibitem{radovanovic} A. Radovanovic et al., ``Carbon-aware computing for datacenters,'' arXiv:2106.11750, 2021.
+\bibitem{carbonexplorer} B. Acun et al., ``Carbon Explorer: A holistic framework for designing carbon aware datacenters,'' in \emph{Proc. ASPLOS}, 2023, pp. 118--132, doi: 10.1145/3575693.3575754.
+\bibitem{sustaindc} A. Naug et al., ``SustainDC: Benchmarking for sustainable data center control,'' in \emph{Advances in Neural Information Processing Systems}, vol. 37, 2024.
+\bibitem{lcopt} A. Naug et al., ``LC-Opt: Benchmarking reinforcement learning and agentic AI for end-to-end liquid cooling optimization in data centers,'' arXiv:2511.00116, 2025.
+\bibitem{react} S. Yao et al., ``ReAct: Synergizing reasoning and acting in language models,'' in \emph{Proc. ICLR}, 2023.
+\bibitem{rag} P. Lewis et al., ``Retrieval-augmented generation for knowledge-intensive NLP tasks,'' in \emph{Advances in Neural Information Processing Systems}, 2020.
+\bibitem{assetops} D. Patel et al., ``AssetOpsBench: Benchmarking AI agents for task automation in industrial asset operations and maintenance,'' arXiv:2506.03828, 2025.
+\bibitem{kgassets} M. Mandarapu and S. Kunkunuru, ``Knowledge graphs as the missing data layer for LLM-based industrial asset operations,'' arXiv:2605.26874, 2026.
+\bibitem{deepmind} C. Gamble and J. Gao, ``Safety-first AI for autonomous data centre cooling and industrial control,'' Google DeepMind blog, Aug. 17, 2018. [Online]. Available: \url{https://deepmind.google/blog/safety-first-ai-for-autonomous-data-centre-cooling-and-industrial-control/}
+\bibitem{resourceadvisor} Schneider Electric, ``Building sustainability's digital future with EcoStruxure Resource Advisor Copilot, Schneider Electric's latest AI advancement,'' press release, Aug. 30, 2023.
+\bibitem{qwen3} A. Yang et al. (Qwen Team), ``Qwen3 technical report,'' arXiv:2505.09388, 2025.
+\end{thebibliography}
+
+\end{document}

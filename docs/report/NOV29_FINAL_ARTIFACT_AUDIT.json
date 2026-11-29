@@ -1,0 +1,105 @@
+{
+  "status": "FINAL_REPORT_AND_PUBLIC_ARTIFACT_AUDIT_COMPLETE_CI_AND_SUBMISSION_SEPARATE",
+  "date_arizona": "2026-11-29",
+  "reviewer": "MattyAnd with AI assistance",
+  "scientific_source_commit": "a0d2c9d3c642b0a7156dec195fbecc0dc7a8edf4",
+  "accepted_combined_receiving_sha256": "861f940c9862f06959c271e5771c2f63063c61d30008da129b8c8a6aa45e5a4d",
+  "nisha_original_zip_sha256": "ee3d26cc87720fa83c971050a75f0d89ced6f60d2cfed7f91a7c8b7329cb096e",
+  "original_join_sha256": "9e65cbc7c45f7453e9bb55254d742c5cd47def8ad6c11cc17b06a3a7e5f45bf2",
+  "original_final_summary_sha256": "5fd4d17e751c0c47732a42c98e232c2a830f53ac15ed580e7583ffb4bc5eec65",
+  "pages": 8,
+  "page_range": [
+    5,
+    10
+  ],
+  "server_compile": {
+    "errors": 0,
+    "warnings": 0,
+    "underfull_notices": true
+  },
+  "visual_review": "All eight fresh server-PDF pages rendered and inspected; tables, figures, references and margins fit; last page contains remaining references.",
+  "shared_source_verified": true,
+  "shared_source_sha256_lf": "c041df53f45082dbbdefad00bfc9528eded89241980326f7474e4a95cb1ec99c",
+  "prior_reviewed_source_sha256_lf": "76cf4db3ccea0cdc47dfd13b9c659672fc5f9aff8f7b724e1e99b8e00c525b76",
+  "final_case_count": 120,
+  "final_case_policy_pairs": 360,
+  "numeric_differences": 0,
+  "plot_matched_points": 150,
+  "independent_policy_reproduction": "NOT_PERFORMED",
+  "evaluation_properties_not_run": [
+    "P1",
+    "S4"
+  ],
+  "privacy": "Only report, aggregate/projected comparison data and public authored screenshot; no raw cases, private weights/traces, private ZIPs, local paths, credentials or private Overleaf URL included.",
+  "license": "Original code Apache-2.0 with exclusions; IEEEtran original LPPL notice retained; dependency inventory and notices retained; no rights inferred for original real-source data.",
+  "feedback": "All four dispositions retained with no false CV/ML/LLM ablation or six-system claim.",
+  "research_dispatched": false,
+  "scientific_sources_changed": false,
+  "files": [
+    {
+      "path": "docs/report/final-nov29/ACCEPTED_REPORTING_SUMMARY.json",
+      "sha256": "d0c2a9702ef9d6f9f62ff1f98423b76b62ab571c7a053e1d43fc6b7c7915a84d",
+      "hash_convention": "CRLF_normalized_to_LF"
+    },
+    {
+      "path": "docs/report/final-nov29/demo_case_a.png",
+      "sha256": "e42b45a72c3fad3c0a1afb3d5e9a436361f1c96198534bedade93b1856198080",
+      "hash_convention": "exact_bytes"
+    },
+    {
+      "path": "docs/report/final-nov29/FINAL_PLOT_COORDINATES.json",
+      "sha256": "33fb74d0f1ae32022c9888aeff8fe94de79ed220ea531b1b8c0e56d6310ee34f",
+      "hash_convention": "CRLF_normalized_to_LF"
+    },
+    {
+      "path": "docs/report/final-nov29/FINAL_RESULTS_FOR_REPORT.txt",
+      "sha256": "0ed3b005f1e05574fc0c633fab44062f9948cb8bebc55c9e0aa9bd3f770c4c2e",
+      "hash_convention": "CRLF_normalized_to_LF"
+    },
+    {
+      "path": "docs/report/final-nov29/final_turnaround_vs_impact.pdf",
+      "sha256": "9e263c59ff705c6259112b57757fe6bc47d489d0509902f1a69776cde270cfc6",
+      "hash_convention": "exact_bytes"
+    },
+    {
+      "path": "docs/report/final-nov29/final-report.pdf",
+      "sha256": "e013564c6a357d9d5574336a0312cf2eb2b1832b6479fd611d2b50cf74a0a013",
+      "hash_convention": "exact_bytes"
+    },
+    {
+      "path": "docs/report/final-nov29/IEEEtran.cls",
+      "sha256": "da751920a317ed318b7b5cd7fa585a6cc7d28502d457856382e9be24b10a3bd7",
+      "hash_convention": "exact_bytes"
+    },
+    {
+      "path": "docs/report/final-nov29/PER_STRATUM_POLICY_CANDIDATE.csv",
+      "sha256": "760e209483af6b56eab165c72d0cf969f9bffb5789324dc6afd832afd4b23a62",
+      "hash_convention": "CRLF_normalized_to_LF"
+    },
+    {
+      "path": "docs/report/final-nov29/README.md",
+      "sha256": "92ebe9148ec323a3a6590207f52bdc22064cfb935e9025d5d8e3455cc57cc481",
+      "hash_convention": "CRLF_normalized_to_LF"
+    },
+    {
+      "path": "docs/report/final-nov29/rule_study_report.tex",
+      "sha256": "c041df53f45082dbbdefad00bfc9528eded89241980326f7474e4a95cb1ec99c",
+      "hash_convention": "CRLF_normalized_to_LF"
+    },
+    {
+      "path": "docs/report/final-nov29/turnaround_vs_impact.pdf",
+      "sha256": "dd7bbf7019e0402cc83db25f93ddd60ee569578e3c87b6356911bfd96e405e75",
+      "hash_convention": "exact_bytes"
+    }
+  ],
+  "course_submission": "NOT_SUBMITTED",
+  "demo_owners": [
+    "Edison",
+    "Ved"
+  ],
+  "remaining": [
+    "Exact documentation PR and merged-main CI",
+    "Versioned candidate archive/hash",
+    "Actual course upload and submission receipt"
+  ]
+}

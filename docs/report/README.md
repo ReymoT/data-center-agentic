@@ -1,5 +1,8 @@
 # Final report: assembly outline (R05)
 
+November 29: [the accepted final report/results](final-nov29/README.md) supersede earlier pending-final wording. Final 120 cases / 360 runs and Nisha's separate combined numeric check are accepted; zero numeric differences. The eight-page shared-source PDF is compiled and visually reviewed. Original development findings and scientific evidence are preserved. Policy reproduction NOT_PERFORMED; course submission NOT_SUBMITTED.
+
+
 November 28: [current PDF/demo and release review](NOV28_ARTIFACT_AND_RELEASE_REVIEW.md) completes the six-page development-report handoff/version check and all four feedback dispositions. Final scientific findings, reproduction and release acceptance remain separate. No completed receiving is requested again.
 
 November 19 active plan: [the focused rule-system study](../decisions/NOV19_RULE_STUDY_PLAN.md) supersedes the November 18 evidence-only baseline as our primary delivery. Missing source permissions/provenance/verified inputs prevented the original held-out study; Professor Hasan recommended lifting explicit rules from representative permitted examples, lowering them into an executable discrete scheduler and independently verifying safety and progress. We will demonstrate two scenarios and, after frozen-protocol authorization, test on new independently authored synthetic cases against compatible Greedy A/B references. Core work is due November 25, fixes/reproduction November 26-27 and audited candidate November 28. Start now; these are deadlines, not start dates. The evidence-only package remains backup. The original research question is unanswered; no new results, source approval or model runs are claimed. Earlier dated status entries below are historical where superseded.
